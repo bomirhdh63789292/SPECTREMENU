@@ -1,0 +1,3655 @@
+local Players_1 = game:GetService("Players")
+local Players_1 = game:GetService("Players")
+local RunService_2 = game:GetService("RunService")
+local UserInputService_3 = game:GetService("UserInputService")
+local ReplicatedStorage_4 = game:GetService("ReplicatedStorage")
+local CoreGui_5 = game:GetService("CoreGui")
+local TweenService_6 = game:GetService("TweenService")
+local ScreenGui_7 = Instance.new("ScreenGui", CoreGui_5)
+ScreenGui_7.Name = "AimFOVGui"
+ScreenGui_7.Enabled = false
+local Frame_8 = Instance.new("Frame", ScreenGui_7)
+Frame_8.Size = UDim2.new(0, 200, 0, 200)
+Frame_8.Position = UDim2.new(0.5, -100, 0.5, -100)
+Frame_8.BackgroundColor3 = Color3.fromRGB(0, 0, 255)
+Frame_8.BackgroundTransparency = 0.8
+Frame_8.BorderSizePixel = 0
+local UICorner_9 = Instance.new("UICorner", Frame_8)
+UICorner_9.CornerRadius = UDim.new(1, 0)
+local ScreenGui_10 = Instance.new("ScreenGui", CoreGui_5)
+ScreenGui_10.Name = "LockIndicator"
+ScreenGui_10.Enabled = false
+local Frame_11 = Instance.new("Frame", ScreenGui_10)
+Frame_11.Size = UDim2.new(0, 50, 0, 50)
+Frame_11.Position = UDim2.new(0.5, -25, 0.5, -25)
+Frame_11.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+Frame_11.BackgroundTransparency = 0.5
+Frame_11.BorderSizePixel = 0
+local UICorner_12 = Instance.new("UICorner", Frame_11)
+UICorner_12.CornerRadius = UDim.new(1, 0)
+local conn_13 = RunService_2.RenderStepped:Connect(function(dt) end)
+local conn_14 = Players_1.PlayerRemoving:Connect(function(player) end)
+local conn_15 = Players_1.PlayerAdded:Connect(function(player)
+    local conn_16 = Player.CharacterAdded:Connect(function(character) end)
+end)
+local conn_17 = RunService_2.Stepped:Connect(function(t, dt) end)
+local conn_18 = RunService_2.Heartbeat:Connect(function(dt) end)
+local conn_19 = UserInputService_3.InputBegan:Connect(function(input, gameProcessed) end)
+local conn_20 = UserInputService_3.InputEnded:Connect(function(input, gameProcessed) end)
+local conn_21 = RunService_2.RenderStepped:Connect(function(dt)
+    ScreenGui_7.Enabled = false
+    ScreenGui_10.Enabled = false
+end)
+_G.AimAssistState = {
+    assistEnabled = false,
+    fovSize = 100,
+    maxDistance = 100,
+    stickStrength = 0.8,
+}
+_G.TeamCheckState = {
+    Enabled = true,
+}
+local conn_22 = Players_1.PlayerAdded:Connect(function(player)
+    local conn_23 = Player.CharacterAdded:Connect(function(character)
+        local Humanoid_24 = obj:FindFirstChildOfClass("Humanoid")
+        local conn_25 = Humanoid_24.Died:Connect(function(...) end)
+    end)
+end)
+for _i, _v in pairs({ nil }) do
+end
+local ScreenGui_26 = Instance.new("ScreenGui", CoreGui_5)
+ScreenGui_26.Name = "ZeusHubUI"
+ScreenGui_26.ResetOnSpawn = false
+ScreenGui_26.Enabled = true
+local Frame_27 = Instance.new("Frame", ScreenGui_26)
+Frame_27.Size = UDim2.new(0, 600, 0, 350)
+Frame_27.Position = UDim2.new(0.5, -300, 0.5, -175)
+Frame_27.BackgroundColor3 = Color3.fromRGB(0, 50, 100)
+Frame_27.BorderSizePixel = 0
+Frame_27.Active = true
+Frame_27.Draggable = true
+local UICorner_28 = Instance.new("UICorner", Frame_27)
+UICorner_28.CornerRadius = UDim.new(0, 6)
+local TextButton_29 = Instance.new("TextButton", Frame_27)
+TextButton_29.Size = UDim2.new(0, 30, 0, 30)
+TextButton_29.Position = UDim2.new(1, -40, 0, 10)
+TextButton_29.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+TextButton_29.Text = "-"
+TextButton_29.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextButton_29.Font = Enum.Font.GothamBold
+TextButton_29.TextSize = 16
+local UICorner_30 = Instance.new("UICorner", TextButton_29)
+UICorner_30.CornerRadius = UDim.new(0, 4)
+local TextButton_31 = Instance.new("TextButton", ScreenGui_26)
+TextButton_31.Size = UDim2.new(0, 40, 0, 40)
+TextButton_31.Position = UDim2.new(1, -50, 0, 10)
+TextButton_31.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+TextButton_31.Text = "R"
+TextButton_31.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextButton_31.Font = Enum.Font.GothamBold
+TextButton_31.TextSize = 16
+TextButton_31.Visible = false
+local UICorner_32 = Instance.new("UICorner", TextButton_31)
+UICorner_32.CornerRadius = UDim.new(0, 8)
+local Frame_33 = Instance.new("Frame", Frame_27)
+Frame_33.Size = UDim2.new(0, 160, 1, -40)
+Frame_33.Position = UDim2.new(0, 0, 0, 40)
+Frame_33.BackgroundColor3 = Color3.fromRGB(0, 70, 140)
+local UICorner_34 = Instance.new("UICorner", Frame_33)
+UICorner_34.CornerRadius = UDim.new(0, 4)
+local TextLabel_35 = Instance.new("TextLabel", Frame_27)
+TextLabel_35.Text = "Zeus Hub"
+TextLabel_35.Size = UDim2.new(1, -50, 0, 30)
+TextLabel_35.Position = UDim2.new(0, 10, 0, 10)
+TextLabel_35.BackgroundTransparency = 1
+TextLabel_35.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextLabel_35.Font = Enum.Font.GothamBold
+TextLabel_35.TextSize = 18
+TextLabel_35.TextXAlignment = Enum.TextXAlignment.Left
+local TextButton_36 = Instance.new("TextButton", Frame_33)
+TextButton_36.Size = UDim2.new(1, -10, 0, 30)
+TextButton_36.Position = UDim2.new(0, 5, 0, 0)
+TextButton_36.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+TextButton_36.Text = "Combate"
+TextButton_36.TextColor3 = Color3.fromRGB(200, 200, 200)
+TextButton_36.Font = Enum.Font.Gotham
+TextButton_36.TextSize = 14
+local UICorner_37 = Instance.new("UICorner", TextButton_36)
+UICorner_37.CornerRadius = UDim.new(0, 4)
+local Frame_38 = Instance.new("Frame", Frame_27)
+Frame_38.Size = UDim2.new(1, -170, 1, -50)
+Frame_38.Position = UDim2.new(0, 170, 0, 40)
+Frame_38.BackgroundTransparency = 1
+Frame_38.Visible = false
+local ScrollingFrame_39 = Instance.new("ScrollingFrame", Frame_38)
+ScrollingFrame_39.Size = UDim2.new(1, 0, 1, 0)
+ScrollingFrame_39.BackgroundTransparency = 1
+ScrollingFrame_39.ScrollBarThickness = 5
+ScrollingFrame_39.CanvasSize = UDim2.new(0, 0, 0, 0)
+local conn_40 = TextButton_36.MouseButton1Click:Connect(function()
+    Frame_38.Visible = true
+end)
+local TextButton_41 = Instance.new("TextButton", Frame_33)
+TextButton_41.Size = UDim2.new(1, -10, 0, 30)
+TextButton_41.Position = UDim2.new(0, 5, 0, 35)
+TextButton_41.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+TextButton_41.Text = "Esp"
+TextButton_41.TextColor3 = Color3.fromRGB(200, 200, 200)
+TextButton_41.Font = Enum.Font.Gotham
+TextButton_41.TextSize = 14
+local UICorner_42 = Instance.new("UICorner", TextButton_41)
+UICorner_42.CornerRadius = UDim.new(0, 4)
+local Frame_43 = Instance.new("Frame", Frame_27)
+Frame_43.Size = UDim2.new(1, -170, 1, -50)
+Frame_43.Position = UDim2.new(0, 170, 0, 40)
+Frame_43.BackgroundTransparency = 1
+Frame_43.Visible = false
+local ScrollingFrame_44 = Instance.new("ScrollingFrame", Frame_43)
+ScrollingFrame_44.Size = UDim2.new(1, 0, 1, 0)
+ScrollingFrame_44.BackgroundTransparency = 1
+ScrollingFrame_44.ScrollBarThickness = 5
+ScrollingFrame_44.CanvasSize = UDim2.new(0, 0, 0, 0)
+local conn_45 = TextButton_41.MouseButton1Click:Connect(function()
+    Frame_38.Visible = false
+    Frame_43.Visible = true
+end)
+local TextButton_46 = Instance.new("TextButton", Frame_33)
+TextButton_46.Size = UDim2.new(1, -10, 0, 30)
+TextButton_46.Position = UDim2.new(0, 5, 0, 70)
+TextButton_46.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+TextButton_46.Text = "Teleport"
+TextButton_46.TextColor3 = Color3.fromRGB(200, 200, 200)
+TextButton_46.Font = Enum.Font.Gotham
+TextButton_46.TextSize = 14
+local UICorner_47 = Instance.new("UICorner", TextButton_46)
+UICorner_47.CornerRadius = UDim.new(0, 4)
+local Frame_48 = Instance.new("Frame", Frame_27)
+Frame_48.Size = UDim2.new(1, -170, 1, -50)
+Frame_48.Position = UDim2.new(0, 170, 0, 40)
+Frame_48.BackgroundTransparency = 1
+Frame_48.Visible = false
+local ScrollingFrame_49 = Instance.new("ScrollingFrame", Frame_48)
+ScrollingFrame_49.Size = UDim2.new(1, 0, 1, 0)
+ScrollingFrame_49.BackgroundTransparency = 1
+ScrollingFrame_49.ScrollBarThickness = 5
+ScrollingFrame_49.CanvasSize = UDim2.new(0, 0, 0, 0)
+local conn_50 = TextButton_46.MouseButton1Click:Connect(function()
+    Frame_43.Visible = false
+    Frame_48.Visible = true
+end)
+local TextButton_51 = Instance.new("TextButton", Frame_33)
+TextButton_51.Size = UDim2.new(1, -10, 0, 30)
+TextButton_51.Position = UDim2.new(0, 5, 0, 105)
+TextButton_51.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+TextButton_51.Text = "Auto Farms"
+TextButton_51.TextColor3 = Color3.fromRGB(200, 200, 200)
+TextButton_51.Font = Enum.Font.Gotham
+TextButton_51.TextSize = 14
+local UICorner_52 = Instance.new("UICorner", TextButton_51)
+UICorner_52.CornerRadius = UDim.new(0, 4)
+local Frame_53 = Instance.new("Frame", Frame_27)
+Frame_53.Size = UDim2.new(1, -170, 1, -50)
+Frame_53.Position = UDim2.new(0, 170, 0, 40)
+Frame_53.BackgroundTransparency = 1
+Frame_53.Visible = false
+local ScrollingFrame_54 = Instance.new("ScrollingFrame", Frame_53)
+ScrollingFrame_54.Size = UDim2.new(1, 0, 1, 0)
+ScrollingFrame_54.BackgroundTransparency = 1
+ScrollingFrame_54.ScrollBarThickness = 5
+ScrollingFrame_54.CanvasSize = UDim2.new(0, 0, 0, 0)
+local conn_55 = TextButton_51.MouseButton1Click:Connect(function()
+    Frame_48.Visible = false
+    Frame_53.Visible = true
+end)
+local TextButton_56 = Instance.new("TextButton", Frame_33)
+TextButton_56.Size = UDim2.new(1, -10, 0, 30)
+TextButton_56.Position = UDim2.new(0, 5, 0, 140)
+TextButton_56.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+TextButton_56.Text = "Op"
+TextButton_56.TextColor3 = Color3.fromRGB(200, 200, 200)
+TextButton_56.Font = Enum.Font.Gotham
+TextButton_56.TextSize = 14
+local UICorner_57 = Instance.new("UICorner", TextButton_56)
+UICorner_57.CornerRadius = UDim.new(0, 4)
+local Frame_58 = Instance.new("Frame", Frame_27)
+Frame_58.Size = UDim2.new(1, -170, 1, -50)
+Frame_58.Position = UDim2.new(0, 170, 0, 40)
+Frame_58.BackgroundTransparency = 1
+Frame_58.Visible = false
+local ScrollingFrame_59 = Instance.new("ScrollingFrame", Frame_58)
+ScrollingFrame_59.Size = UDim2.new(1, 0, 1, 0)
+ScrollingFrame_59.BackgroundTransparency = 1
+ScrollingFrame_59.ScrollBarThickness = 5
+ScrollingFrame_59.CanvasSize = UDim2.new(0, 0, 0, 0)
+local conn_60 = TextButton_56.MouseButton1Click:Connect(function()
+    Frame_53.Visible = false
+    Frame_58.Visible = true
+end)
+local TextButton_61 = Instance.new("TextButton", Frame_33)
+TextButton_61.Size = UDim2.new(1, -10, 0, 30)
+TextButton_61.Position = UDim2.new(0, 5, 0, 175)
+TextButton_61.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+TextButton_61.Text = "Empregos"
+TextButton_61.TextColor3 = Color3.fromRGB(200, 200, 200)
+TextButton_61.Font = Enum.Font.Gotham
+TextButton_61.TextSize = 14
+local UICorner_62 = Instance.new("UICorner", TextButton_61)
+UICorner_62.CornerRadius = UDim.new(0, 4)
+local Frame_63 = Instance.new("Frame", Frame_27)
+Frame_63.Size = UDim2.new(1, -170, 1, -50)
+Frame_63.Position = UDim2.new(0, 170, 0, 40)
+Frame_63.BackgroundTransparency = 1
+Frame_63.Visible = false
+local ScrollingFrame_64 = Instance.new("ScrollingFrame", Frame_63)
+ScrollingFrame_64.Size = UDim2.new(1, 0, 1, 0)
+ScrollingFrame_64.BackgroundTransparency = 1
+ScrollingFrame_64.ScrollBarThickness = 5
+ScrollingFrame_64.CanvasSize = UDim2.new(0, 0, 0, 0)
+local conn_65 = TextButton_61.MouseButton1Click:Connect(function()
+    Frame_58.Visible = false
+    Frame_63.Visible = true
+end)
+local TextButton_66 = Instance.new("TextButton", Frame_33)
+TextButton_66.Size = UDim2.new(1, -10, 0, 30)
+TextButton_66.Position = UDim2.new(0, 5, 0, 210)
+TextButton_66.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+TextButton_66.Text = "Config"
+TextButton_66.TextColor3 = Color3.fromRGB(200, 200, 200)
+TextButton_66.Font = Enum.Font.Gotham
+TextButton_66.TextSize = 14
+local UICorner_67 = Instance.new("UICorner", TextButton_66)
+UICorner_67.CornerRadius = UDim.new(0, 4)
+local Frame_68 = Instance.new("Frame", Frame_27)
+Frame_68.Size = UDim2.new(1, -170, 1, -50)
+Frame_68.Position = UDim2.new(0, 170, 0, 40)
+Frame_68.BackgroundTransparency = 1
+Frame_68.Visible = false
+local ScrollingFrame_69 = Instance.new("ScrollingFrame", Frame_68)
+ScrollingFrame_69.Size = UDim2.new(1, 0, 1, 0)
+ScrollingFrame_69.BackgroundTransparency = 1
+ScrollingFrame_69.ScrollBarThickness = 5
+ScrollingFrame_69.CanvasSize = UDim2.new(0, 0, 0, 0)
+local conn_70 = TextButton_66.MouseButton1Click:Connect(function()
+    Frame_63.Visible = false
+    Frame_68.Visible = true
+end)
+local conn_71 = TextButton_29.MouseButton1Click:Connect(function()
+    Frame_27.Visible = false
+    TextButton_31.Visible = true
+end)
+local conn_72 = TextButton_31.MouseButton1Click:Connect(function()
+    Frame_27.Visible = true
+    TextButton_31.Visible = false
+end)
+local TextButton_73 = Instance.new("TextButton", ScrollingFrame_39)
+TextButton_73.Size = UDim2.new(0.85, -10, 0, 30)
+TextButton_73.Position = UDim2.new(0, 5, 0, 0)
+TextButton_73.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+TextButton_73.Text = "Aimbot PC"
+TextButton_73.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextButton_73.Font = Enum.Font.Gotham
+TextButton_73.TextSize = 14
+local UICorner_74 = Instance.new("UICorner", TextButton_73)
+UICorner_74.CornerRadius = UDim.new(0, 4)
+local TextButton_75 = Instance.new("TextButton", ScrollingFrame_39)
+TextButton_75.Size = UDim2.new(0.15, -5, 0, 30)
+TextButton_75.Position = UDim2.new(0.85, 0, 0, 0)
+TextButton_75.BackgroundColor3 = Color3.fromRGB(0, 100, 200)
+TextButton_75.Text = ""
+local UICorner_76 = Instance.new("UICorner", TextButton_75)
+UICorner_76.CornerRadius = UDim.new(0, 4)
+local conn_77 = TextButton_75.MouseButton1Click:Connect(function()
+    TextButton_75.BackgroundColor3 = Color3.fromRGB(0, 120, 255)
+    local ScreenGui_78 = Instance.new("ScreenGui", CoreGui_5)
+    ScreenGui_78.Name = "NotifyGui"
+    local Frame_79 = Instance.new("Frame", ScreenGui_78)
+    Frame_79.Size = UDim2.new(0, 200, 0, 80)
+    Frame_79.Position = UDim2.new(0.5, -100, 0.1, 0)
+    Frame_79.BackgroundColor3 = Color3.fromRGB(0, 50, 100)
+    Frame_79.BorderSizePixel = 0
+    local UICorner_80 = Instance.new("UICorner", Frame_79)
+    UICorner_80.CornerRadius = UDim.new(0, 6)
+    local TextLabel_81 = Instance.new("TextLabel", Frame_79)
+    TextLabel_81.Size = UDim2.new(1, 0, 0, 20)
+    TextLabel_81.BackgroundTransparency = 1
+    TextLabel_81.Text = "Aimbot PC"
+    TextLabel_81.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_81.Font = Enum.Font.GothamBold
+    TextLabel_81.TextSize = 14
+    local TextLabel_82 = Instance.new("TextLabel", Frame_79)
+    TextLabel_82.Size = UDim2.new(1, 0, 0, 60)
+    TextLabel_82.Position = UDim2.new(0, 0, 0, 20)
+    TextLabel_82.BackgroundTransparency = 1
+    TextLabel_82.Text = "Ativado!"
+    TextLabel_82.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_82.Font = Enum.Font.Gotham
+    TextLabel_82.TextSize = 12
+    TextLabel_82.TextWrapped = true
+end)
+local TextButton_83 = Instance.new("TextButton", ScrollingFrame_39)
+TextButton_83.Size = UDim2.new(0.85, -10, 0, 30)
+TextButton_83.Position = UDim2.new(0, 5, 0, 40)
+TextButton_83.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+TextButton_83.Text = "Aimbot Mobile"
+TextButton_83.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextButton_83.Font = Enum.Font.Gotham
+TextButton_83.TextSize = 14
+local UICorner_84 = Instance.new("UICorner", TextButton_83)
+UICorner_84.CornerRadius = UDim.new(0, 4)
+local TextButton_85 = Instance.new("TextButton", ScrollingFrame_39)
+TextButton_85.Size = UDim2.new(0.15, -5, 0, 30)
+TextButton_85.Position = UDim2.new(0.85, 0, 0, 40)
+TextButton_85.BackgroundColor3 = Color3.fromRGB(0, 100, 200)
+TextButton_85.Text = ""
+local UICorner_86 = Instance.new("UICorner", TextButton_85)
+UICorner_86.CornerRadius = UDim.new(0, 4)
+local conn_87 = TextButton_85.MouseButton1Click:Connect(function()
+    TextButton_85.BackgroundColor3 = Color3.fromRGB(0, 120, 255)
+    local ScreenGui_88 = Instance.new("ScreenGui")
+    ScreenGui_88.Name = "AimAssistGui"
+    ScreenGui_88.ResetOnSpawn = false
+    ScreenGui_88.Parent = nil
+    local Frame_89 = Instance.new("Frame")
+    Frame_89.Name = "FOVCircle"
+    Frame_89.AnchorPoint = Vector2.new(0.5, 0.5)
+    Frame_89.Position = UDim2.new(0.5, 0, 0.5, 0)
+    Frame_89.BackgroundTransparency = 1
+    Frame_89.Size = UDim2.new(0, 200, 0, 200)
+    Frame_89.Visible = false
+    Frame_89.Parent = ScreenGui_88
+    local UIStroke_90 = Instance.new("UIStroke", Frame_89)
+    UIStroke_90.Thickness = 2
+    UIStroke_90.Transparency = 0.2
+    UIStroke_90.LineJoinMode = Enum.LineJoinMode.Round
+    local UICorner_91 = Instance.new("UICorner", Frame_89)
+    UICorner_91.CornerRadius = UDim.new(1, 0)
+    local Frame_92 = Instance.new("Frame")
+    Frame_92.Name = "TargetMarker"
+    Frame_92.Size = UDim2.new(0, 10, 0, 10)
+    Frame_92.AnchorPoint = Vector2.new(0.5, 0.5)
+    Frame_92.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+    Frame_92.BackgroundTransparency = 0.2
+    Frame_92.BorderSizePixel = 0
+    Frame_92.Visible = false
+    Frame_92.Parent = ScreenGui_88
+    local UICorner_93 = Instance.new("UICorner", Frame_92)
+    UICorner_93.CornerRadius = UDim.new(1, 0)
+    local Frame_94 = Instance.new("Frame")
+    Frame_94.Name = "SuggestionMarker"
+    Frame_94.Size = UDim2.new(0, 14, 0, 14)
+    Frame_94.AnchorPoint = Vector2.new(0.5, 0.5)
+    Frame_94.Position = UDim2.new(0.5, 0, 0.5, 0)
+    Frame_94.BackgroundColor3 = Color3.fromRGB(0, 255, 255)
+    Frame_94.BackgroundTransparency = 0.1
+    Frame_94.BorderSizePixel = 0
+    Frame_94.Visible = false
+    Frame_94.Parent = ScreenGui_88
+    local UICorner_95 = Instance.new("UICorner", Frame_94)
+    UICorner_95.CornerRadius = UDim.new(1, 0)
+    local conn_96 = RunService_2.RenderStepped:Connect(function(dt)
+        Frame_89.Size = UDim2.new(0, 200, 0, 200)
+        Frame_89.Visible = true
+        for _i, _v in pairs({ nil }) do
+        end
+        Frame_92.Visible = false
+        Frame_92.Size = UDim2.new(0, 10, 0, 10)
+        Frame_94.Visible = false
+        Frame_94.BackgroundColor3 = Color3.fromRGB(0, 255, 255)
+        Frame_94.Size = UDim2.new(0, 14, 0, 14)
+    end)
+    local ScreenGui_97 = Instance.new("ScreenGui", CoreGui_5)
+    ScreenGui_97.Name = "NotifyGui"
+    local Frame_98 = Instance.new("Frame", ScreenGui_97)
+    Frame_98.Size = UDim2.new(0, 200, 0, 80)
+    Frame_98.Position = UDim2.new(0.5, -100, 0.1, 0)
+    Frame_98.BackgroundColor3 = Color3.fromRGB(0, 50, 100)
+    Frame_98.BorderSizePixel = 0
+    local UICorner_99 = Instance.new("UICorner", Frame_98)
+    UICorner_99.CornerRadius = UDim.new(0, 6)
+    local TextLabel_100 = Instance.new("TextLabel", Frame_98)
+    TextLabel_100.Size = UDim2.new(1, 0, 0, 20)
+    TextLabel_100.BackgroundTransparency = 1
+    TextLabel_100.Text = "Aimbot Mobile (VMaster)"
+    TextLabel_100.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_100.Font = Enum.Font.GothamBold
+    TextLabel_100.TextSize = 14
+    local TextLabel_101 = Instance.new("TextLabel", Frame_98)
+    TextLabel_101.Size = UDim2.new(1, 0, 0, 60)
+    TextLabel_101.Position = UDim2.new(0, 0, 0, 20)
+    TextLabel_101.BackgroundTransparency = 1
+    TextLabel_101.Text = "Ativado!"
+    TextLabel_101.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_101.Font = Enum.Font.Gotham
+    TextLabel_101.TextSize = 12
+    TextLabel_101.TextWrapped = true
+end)
+local TextButton_102 = Instance.new("TextButton", ScrollingFrame_39)
+TextButton_102.Size = UDim2.new(0.85, -10, 0, 30)
+TextButton_102.Position = UDim2.new(0, 5, 0, 80)
+TextButton_102.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+TextButton_102.Text = "Auto Roubar"
+TextButton_102.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextButton_102.Font = Enum.Font.Gotham
+TextButton_102.TextSize = 14
+local UICorner_103 = Instance.new("UICorner", TextButton_102)
+UICorner_103.CornerRadius = UDim.new(0, 4)
+local TextButton_104 = Instance.new("TextButton", ScrollingFrame_39)
+TextButton_104.Size = UDim2.new(0.15, -5, 0, 30)
+TextButton_104.Position = UDim2.new(0.85, 0, 0, 80)
+TextButton_104.BackgroundColor3 = Color3.fromRGB(0, 100, 200)
+TextButton_104.Text = ""
+local UICorner_105 = Instance.new("UICorner", TextButton_104)
+UICorner_105.CornerRadius = UDim.new(0, 4)
+local conn_106 = TextButton_104.MouseButton1Click:Connect(function()
+    TextButton_104.BackgroundColor3 = Color3.fromRGB(0, 120, 255)
+    for _, child in PlayerGui:GetChildren() do
+    end
+    task.spawn(function()
+        local ok_1, err_2 = pcall(function()
+            local Modules_107 = ReplicatedStorage_4:WaitForChild("Modules")
+            local InvRemotes_108 = Modules_107:WaitForChild("InvRemotes")
+            local InvRequest_109 = InvRemotes_108:WaitForChild("InvRequest")
+            local res_110 = InvRequest_109:InvokeServer("mudaInv", "1", "AK47", "1")
+        end)
+    end)
+    task.spawn(function()
+        local ok_3, err_4 = pcall(function()
+            local res_111 = InvRequest_109:InvokeServer("mudaInv", "2", "Uzi", "1")
+        end)
+    end)
+    task.spawn(function()
+        local ok_5, err_6 = pcall(function()
+            local res_112 = InvRequest_109:InvokeServer("mudaInv", "3", "PARAFAL", "1")
+        end)
+    end)
+    task.spawn(function()
+        local ok_7, err_8 = pcall(function()
+            local res_113 = InvRequest_109:InvokeServer("mudaInv", "4", "Glock 17", "1")
+        end)
+    end)
+    task.spawn(function()
+        local ok_9, err_10 = pcall(function()
+            local res_114 = InvRequest_109:InvokeServer("mudaInv", "5", "Faca", "1")
+        end)
+    end)
+    task.spawn(function()
+        local ok_11, err_12 = pcall(function()
+            local res_115 = InvRequest_109:InvokeServer("mudaInv", "6", "IA2", "1")
+        end)
+    end)
+    task.spawn(function()
+        local ok_13, err_14 = pcall(function()
+            local res_116 = InvRequest_109:InvokeServer("mudaInv", "7", "G3", "1")
+        end)
+    end)
+    task.spawn(function()
+        local ok_15, err_16 = pcall(function()
+            local res_117 = InvRequest_109:InvokeServer("mudaInv", "8", "Dinamite", "1")
+        end)
+    end)
+    task.spawn(function()
+        local ok_17, err_18 = pcall(function()
+            local res_118 = InvRequest_109:InvokeServer("mudaInv", "9", "Hi Power", "1")
+        end)
+    end)
+    task.spawn(function()
+        local ok_19, err_20 = pcall(function()
+            local res_119 = InvRequest_109:InvokeServer("mudaInv", "10", "Natalina", "1")
+        end)
+    end)
+    task.spawn(function()
+        local ok_21, err_22 = pcall(function()
+            local res_120 = InvRequest_109:InvokeServer("mudaInv", "11", "HK416", "1")
+        end)
+    end)
+    task.spawn(function()
+        local ok_23, err_24 = pcall(function()
+            local res_121 = InvRequest_109:InvokeServer("mudaInv", "12", "M16A1", "1")
+        end)
+    end)
+    task.spawn(function()
+        local ok_25, err_26 = pcall(function()
+            local res_122 = InvRequest_109:InvokeServer("mudaInv", "13", "M1911", "1")
+        end)
+    end)
+    task.spawn(function()
+        local ok_27, err_28 = pcall(function()
+            local res_123 = InvRequest_109:InvokeServer("mudaInv", "14", "Lockpick", "1")
+        end)
+    end)
+    task.spawn(function()
+        local ok_29, err_30 = pcall(function()
+            local res_124 = InvRequest_109:InvokeServer("mudaInv", "15", "Escudo", "1")
+        end)
+    end)
+    task.spawn(function()
+        local ok_31, err_32 = pcall(function()
+            local res_125 = InvRequest_109:InvokeServer("mudaInv", "16", "Skate", "1")
+        end)
+    end)
+    task.spawn(function()
+        local ok_33, err_34 = pcall(function()
+            local res_126 = InvRequest_109:InvokeServer("mudaInv", "17", "Saco de lixo", "1")
+        end)
+    end)
+    task.spawn(function()
+        local ok_35, err_36 = pcall(function()
+            local res_127 = InvRequest_109:InvokeServer("mudaInv", "18", "Pe\195\167a de Arma", "1")
+        end)
+    end)
+    task.spawn(function()
+        local ok_37, err_38 = pcall(function()
+            local res_128 = InvRequest_109:InvokeServer("mudaInv", "19", "Tratamento", "1")
+        end)
+    end)
+    task.spawn(function()
+        local ok_39, err_40 = pcall(function()
+            local res_129 = InvRequest_109:InvokeServer("mudaInv", "20", "AR-15", "1")
+        end)
+    end)
+    task.spawn(function()
+        local ok_41, err_42 = pcall(function()
+            local res_130 = InvRequest_109:InvokeServer("mudaInv", "21", "PS5", "1")
+        end)
+    end)
+    task.spawn(function()
+        local ok_43, err_44 = pcall(function()
+            local res_131 = InvRequest_109:InvokeServer("mudaInv", "22", "C4", "1")
+        end)
+    end)
+    task.spawn(function()
+        local ok_45, err_46 = pcall(function()
+            local res_132 = InvRequest_109:InvokeServer("mudaInv", "23", "USP", "1")
+        end)
+    end)
+    task.spawn(function()
+        local ok_47, err_48 = pcall(function()
+            local res_133 = InvRequest_109:InvokeServer("mudaInv", "24", "Xbox", "1")
+        end)
+    end)
+    task.wait(0.1)
+    local ScreenGui_134 = Instance.new("ScreenGui", CoreGui_5)
+    ScreenGui_134.Name = "NotifyGui"
+    local Frame_135 = Instance.new("Frame", ScreenGui_134)
+    Frame_135.Size = UDim2.new(0, 200, 0, 80)
+    Frame_135.Position = UDim2.new(0.5, -100, 0.1, 0)
+    Frame_135.BackgroundColor3 = Color3.fromRGB(0, 50, 100)
+    Frame_135.BorderSizePixel = 0
+    local UICorner_136 = Instance.new("UICorner", Frame_135)
+    UICorner_136.CornerRadius = UDim.new(0, 6)
+    local TextLabel_137 = Instance.new("TextLabel", Frame_135)
+    TextLabel_137.Size = UDim2.new(1, 0, 0, 20)
+    TextLabel_137.BackgroundTransparency = 1
+    TextLabel_137.Text = "Auto Roubar"
+    TextLabel_137.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_137.Font = Enum.Font.GothamBold
+    TextLabel_137.TextSize = 14
+    local TextLabel_138 = Instance.new("TextLabel", Frame_135)
+    TextLabel_138.Size = UDim2.new(1, 0, 0, 60)
+    TextLabel_138.Position = UDim2.new(0, 0, 0, 20)
+    TextLabel_138.BackgroundTransparency = 1
+    TextLabel_138.Text = "Ativado!"
+    TextLabel_138.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_138.Font = Enum.Font.Gotham
+    TextLabel_138.TextSize = 12
+    TextLabel_138.TextWrapped = true
+end)
+local TextButton_139 = Instance.new("TextButton", ScrollingFrame_39)
+TextButton_139.Size = UDim2.new(0.85, -10, 0, 30)
+TextButton_139.Position = UDim2.new(0, 5, 0, 120)
+TextButton_139.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+TextButton_139.Text = "Revistar Automatico"
+TextButton_139.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextButton_139.Font = Enum.Font.Gotham
+TextButton_139.TextSize = 14
+local UICorner_140 = Instance.new("UICorner", TextButton_139)
+UICorner_140.CornerRadius = UDim.new(0, 4)
+local TextButton_141 = Instance.new("TextButton", ScrollingFrame_39)
+TextButton_141.Size = UDim2.new(0.15, -5, 0, 30)
+TextButton_141.Position = UDim2.new(0.85, 0, 0, 120)
+TextButton_141.BackgroundColor3 = Color3.fromRGB(0, 100, 200)
+TextButton_141.Text = ""
+local UICorner_142 = Instance.new("UICorner", TextButton_141)
+UICorner_142.CornerRadius = UDim.new(0, 4)
+local conn_143 = TextButton_141.MouseButton1Click:Connect(function()
+    TextButton_141.BackgroundColor3 = Color3.fromRGB(0, 120, 255)
+    for _i, _v in pairs({ nil }) do
+    end
+    task.wait(0.5)
+    local ScreenGui_144 = Instance.new("ScreenGui", CoreGui_5)
+    ScreenGui_144.Name = "NotifyGui"
+    local Frame_145 = Instance.new("Frame", ScreenGui_144)
+    Frame_145.Size = UDim2.new(0, 200, 0, 80)
+    Frame_145.Position = UDim2.new(0.5, -100, 0.1, 0)
+    Frame_145.BackgroundColor3 = Color3.fromRGB(0, 50, 100)
+    Frame_145.BorderSizePixel = 0
+    local UICorner_146 = Instance.new("UICorner", Frame_145)
+    UICorner_146.CornerRadius = UDim.new(0, 6)
+    local TextLabel_147 = Instance.new("TextLabel", Frame_145)
+    TextLabel_147.Size = UDim2.new(1, 0, 0, 20)
+    TextLabel_147.BackgroundTransparency = 1
+    TextLabel_147.Text = "Revistar Automatico"
+    TextLabel_147.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_147.Font = Enum.Font.GothamBold
+    TextLabel_147.TextSize = 14
+    local TextLabel_148 = Instance.new("TextLabel", Frame_145)
+    TextLabel_148.Size = UDim2.new(1, 0, 0, 60)
+    TextLabel_148.Position = UDim2.new(0, 0, 0, 20)
+    TextLabel_148.BackgroundTransparency = 1
+    TextLabel_148.Text = "Ativado!"
+    TextLabel_148.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_148.Font = Enum.Font.Gotham
+    TextLabel_148.TextSize = 12
+    TextLabel_148.TextWrapped = true
+end)
+local TextButton_149 = Instance.new("TextButton", ScrollingFrame_39)
+TextButton_149.Size = UDim2.new(0.85, -10, 0, 30)
+TextButton_149.Position = UDim2.new(0, 5, 0, 160)
+TextButton_149.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+TextButton_149.Text = "Teleporte p/ Kill"
+TextButton_149.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextButton_149.Font = Enum.Font.Gotham
+TextButton_149.TextSize = 14
+local UICorner_150 = Instance.new("UICorner", TextButton_149)
+UICorner_150.CornerRadius = UDim.new(0, 4)
+local TextButton_151 = Instance.new("TextButton", ScrollingFrame_39)
+TextButton_151.Size = UDim2.new(0.15, -5, 0, 30)
+TextButton_151.Position = UDim2.new(0.85, 0, 0, 160)
+TextButton_151.BackgroundColor3 = Color3.fromRGB(0, 100, 200)
+TextButton_151.Text = ""
+local UICorner_152 = Instance.new("UICorner", TextButton_151)
+UICorner_152.CornerRadius = UDim.new(0, 4)
+local conn_153 = TextButton_151.MouseButton1Click:Connect(function()
+    TextButton_151.BackgroundColor3 = Color3.fromRGB(0, 120, 255)
+    local ScreenGui_154 = Instance.new("ScreenGui", CoreGui_5)
+    ScreenGui_154.Name = "NotifyGui"
+    local Frame_155 = Instance.new("Frame", ScreenGui_154)
+    Frame_155.Size = UDim2.new(0, 200, 0, 80)
+    Frame_155.Position = UDim2.new(0.5, -100, 0.1, 0)
+    Frame_155.BackgroundColor3 = Color3.fromRGB(0, 50, 100)
+    Frame_155.BorderSizePixel = 0
+    local UICorner_156 = Instance.new("UICorner", Frame_155)
+    UICorner_156.CornerRadius = UDim.new(0, 6)
+    local TextLabel_157 = Instance.new("TextLabel", Frame_155)
+    TextLabel_157.Size = UDim2.new(1, 0, 0, 20)
+    TextLabel_157.BackgroundTransparency = 1
+    TextLabel_157.Text = "Teleporte p/ Kill"
+    TextLabel_157.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_157.Font = Enum.Font.GothamBold
+    TextLabel_157.TextSize = 14
+    local TextLabel_158 = Instance.new("TextLabel", Frame_155)
+    TextLabel_158.Size = UDim2.new(1, 0, 0, 60)
+    TextLabel_158.Position = UDim2.new(0, 0, 0, 20)
+    TextLabel_158.BackgroundTransparency = 1
+    TextLabel_158.Text = "Ativado!"
+    TextLabel_158.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_158.Font = Enum.Font.Gotham
+    TextLabel_158.TextSize = 12
+    TextLabel_158.TextWrapped = true
+end)
+local TextButton_159 = Instance.new("TextButton", ScrollingFrame_39)
+TextButton_159.Size = UDim2.new(0.85, -10, 0, 30)
+TextButton_159.Position = UDim2.new(0, 5, 0, 200)
+TextButton_159.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+TextButton_159.Text = "Auto-Kick Vida"
+TextButton_159.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextButton_159.Font = Enum.Font.Gotham
+TextButton_159.TextSize = 14
+local UICorner_160 = Instance.new("UICorner", TextButton_159)
+UICorner_160.CornerRadius = UDim.new(0, 4)
+local TextButton_161 = Instance.new("TextButton", ScrollingFrame_39)
+TextButton_161.Size = UDim2.new(0.15, -5, 0, 30)
+TextButton_161.Position = UDim2.new(0.85, 0, 0, 200)
+TextButton_161.BackgroundColor3 = Color3.fromRGB(0, 100, 200)
+TextButton_161.Text = ""
+local UICorner_162 = Instance.new("UICorner", TextButton_161)
+UICorner_162.CornerRadius = UDim.new(0, 4)
+local conn_163 = TextButton_161.MouseButton1Click:Connect(function()
+    TextButton_161.BackgroundColor3 = Color3.fromRGB(0, 120, 255)
+    local Humanoid_164 = obj:FindFirstChildOfClass("Humanoid")
+    local Humanoid_165 = obj:FindFirstChildOfClass("Humanoid")
+    task.wait(0.1)
+    local ScreenGui_166 = Instance.new("ScreenGui", CoreGui_5)
+    ScreenGui_166.Name = "NotifyGui"
+    local Frame_167 = Instance.new("Frame", ScreenGui_166)
+    Frame_167.Size = UDim2.new(0, 200, 0, 80)
+    Frame_167.Position = UDim2.new(0.5, -100, 0.1, 0)
+    Frame_167.BackgroundColor3 = Color3.fromRGB(0, 50, 100)
+    Frame_167.BorderSizePixel = 0
+    local UICorner_168 = Instance.new("UICorner", Frame_167)
+    UICorner_168.CornerRadius = UDim.new(0, 6)
+    local TextLabel_169 = Instance.new("TextLabel", Frame_167)
+    TextLabel_169.Size = UDim2.new(1, 0, 0, 20)
+    TextLabel_169.BackgroundTransparency = 1
+    TextLabel_169.Text = "Auto-Kick Vida"
+    TextLabel_169.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_169.Font = Enum.Font.GothamBold
+    TextLabel_169.TextSize = 14
+    local TextLabel_170 = Instance.new("TextLabel", Frame_167)
+    TextLabel_170.Size = UDim2.new(1, 0, 0, 60)
+    TextLabel_170.Position = UDim2.new(0, 0, 0, 20)
+    TextLabel_170.BackgroundTransparency = 1
+    TextLabel_170.Text = "Ativado!"
+    TextLabel_170.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_170.Font = Enum.Font.Gotham
+    TextLabel_170.TextSize = 12
+    TextLabel_170.TextWrapped = true
+end)
+local TextButton_171 = Instance.new("TextButton", ScrollingFrame_39)
+TextButton_171.Size = UDim2.new(0.85, -10, 0, 30)
+TextButton_171.Position = UDim2.new(0, 5, 0, 240)
+TextButton_171.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+TextButton_171.Text = "Anti-Staff"
+TextButton_171.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextButton_171.Font = Enum.Font.Gotham
+TextButton_171.TextSize = 14
+local UICorner_172 = Instance.new("UICorner", TextButton_171)
+UICorner_172.CornerRadius = UDim.new(0, 4)
+local TextButton_173 = Instance.new("TextButton", ScrollingFrame_39)
+TextButton_173.Size = UDim2.new(0.15, -5, 0, 30)
+TextButton_173.Position = UDim2.new(0.85, 0, 0, 240)
+TextButton_173.BackgroundColor3 = Color3.fromRGB(0, 100, 200)
+TextButton_173.Text = ""
+local UICorner_174 = Instance.new("UICorner", TextButton_173)
+UICorner_174.CornerRadius = UDim.new(0, 4)
+local conn_175 = TextButton_173.MouseButton1Click:Connect(function()
+    TextButton_173.BackgroundColor3 = Color3.fromRGB(0, 120, 255)
+    local conn_176 = Players_1.PlayerAdded:Connect(function(player)
+        task.wait(1)
+        local conn_177 = Player.Changed:Connect(function(prop) end)
+    end)
+    local ScreenGui_178 = Instance.new("ScreenGui", CoreGui_5)
+    ScreenGui_178.Name = "NotifyGui"
+    local Frame_179 = Instance.new("Frame", ScreenGui_178)
+    Frame_179.Size = UDim2.new(0, 200, 0, 80)
+    Frame_179.Position = UDim2.new(0.5, -100, 0.1, 0)
+    Frame_179.BackgroundColor3 = Color3.fromRGB(0, 50, 100)
+    Frame_179.BorderSizePixel = 0
+    local UICorner_180 = Instance.new("UICorner", Frame_179)
+    UICorner_180.CornerRadius = UDim.new(0, 6)
+    local TextLabel_181 = Instance.new("TextLabel", Frame_179)
+    TextLabel_181.Size = UDim2.new(1, 0, 0, 20)
+    TextLabel_181.BackgroundTransparency = 1
+    TextLabel_181.Text = "Anti-Staff"
+    TextLabel_181.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_181.Font = Enum.Font.GothamBold
+    TextLabel_181.TextSize = 14
+    local TextLabel_182 = Instance.new("TextLabel", Frame_179)
+    TextLabel_182.Size = UDim2.new(1, 0, 0, 60)
+    TextLabel_182.Position = UDim2.new(0, 0, 0, 20)
+    TextLabel_182.BackgroundTransparency = 1
+    TextLabel_182.Text = "Ativado! Monitorando Team STAFF..."
+    TextLabel_182.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_182.Font = Enum.Font.Gotham
+    TextLabel_182.TextSize = 12
+    TextLabel_182.TextWrapped = true
+end)
+local TextButton_183 = Instance.new("TextButton", ScrollingFrame_39)
+TextButton_183.Size = UDim2.new(0.85, -10, 0, 30)
+TextButton_183.Position = UDim2.new(0, 5, 0, 280)
+TextButton_183.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+TextButton_183.Text = "Fly"
+TextButton_183.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextButton_183.Font = Enum.Font.Gotham
+TextButton_183.TextSize = 14
+local UICorner_184 = Instance.new("UICorner", TextButton_183)
+UICorner_184.CornerRadius = UDim.new(0, 4)
+local TextButton_185 = Instance.new("TextButton", ScrollingFrame_39)
+TextButton_185.Size = UDim2.new(0.15, -5, 0, 30)
+TextButton_185.Position = UDim2.new(0.85, 0, 0, 280)
+TextButton_185.BackgroundColor3 = Color3.fromRGB(0, 100, 200)
+TextButton_185.Text = ""
+local UICorner_186 = Instance.new("UICorner", TextButton_185)
+UICorner_186.CornerRadius = UDim.new(0, 4)
+local conn_187 = TextButton_185.MouseButton1Click:Connect(function()
+    TextButton_185.BackgroundColor3 = Color3.fromRGB(0, 120, 255)
+    local ScreenGui_188 = Instance.new("ScreenGui")
+    ScreenGui_188.Name = "VMFlyUI"
+    ScreenGui_188.ResetOnSpawn = false
+    ScreenGui_188.Parent = CoreGui_5
+    local Frame_189 = Instance.new("Frame", ScreenGui_188)
+    Frame_189.Size = UDim2.new(0, 200, 0, 125)
+    Frame_189.Position = UDim2.new(0, 14, 0.42, 0)
+    Frame_189.BackgroundColor3 = Color3.fromRGB(20, 22, 30)
+    Frame_189.BorderColor3 = Color3.fromRGB(0, 150, 220)
+    Frame_189.BorderSizePixel = 3
+    Frame_189.Active = true
+    Frame_189.Draggable = true
+    local UICorner_190 = Instance.new("UICorner", Frame_189)
+    UICorner_190.CornerRadius = UDim.new(0, 8)
+    local TextLabel_191 = Instance.new("TextLabel", Frame_189)
+    TextLabel_191.Size = UDim2.new(1, 0, 0, 25)
+    TextLabel_191.BackgroundColor3 = Color3.fromRGB(0, 100, 180)
+    TextLabel_191.BorderSizePixel = 0
+    TextLabel_191.Font = Enum.Font.GothamBold
+    TextLabel_191.Text = "Fly - VMaster"
+    TextLabel_191.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_191.TextSize = 14
+    local UICorner_192 = Instance.new("UICorner", TextLabel_191)
+    UICorner_192.CornerRadius = UDim.new(0, 8)
+    local TextButton_193 = Instance.new("TextButton", Frame_189)
+    TextButton_193.Size = UDim2.new(1, -20, 0, 28)
+    TextButton_193.Position = UDim2.new(0, 10, 0, 30)
+    TextButton_193.BackgroundColor3 = Color3.fromRGB(0, 180, 100)
+    TextButton_193.Text = "ATIVAR FLY"
+    TextButton_193.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextButton_193.Font = Enum.Font.GothamBold
+    TextButton_193.TextSize = 14
+    local UICorner_194 = Instance.new("UICorner", TextButton_193)
+    UICorner_194.CornerRadius = UDim.new(0, 6)
+    local TextButton_195 = Instance.new("TextButton", Frame_189)
+    TextButton_195.Size = UDim2.new(0, 60, 0, 28)
+    TextButton_195.Position = UDim2.new(0, 10, 0, 85)
+    TextButton_195.BackgroundColor3 = Color3.fromRGB(0, 100, 180)
+    TextButton_195.Text = "+ VEL"
+    TextButton_195.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextButton_195.Font = Enum.Font.GothamBold
+    TextButton_195.TextSize = 12
+    local UICorner_196 = Instance.new("UICorner", TextButton_195)
+    UICorner_196.CornerRadius = UDim.new(0, 6)
+    local TextLabel_197 = Instance.new("TextLabel", Frame_189)
+    TextLabel_197.Size = UDim2.new(0, 40, 0, 28)
+    TextLabel_197.Position = UDim2.new(0.5, -20, 0, 85)
+    TextLabel_197.BackgroundColor3 = Color3.fromRGB(30, 32, 42)
+    TextLabel_197.BorderSizePixel = 0
+    TextLabel_197.Text = "1"
+    TextLabel_197.TextColor3 = Color3.fromRGB(0, 200, 255)
+    TextLabel_197.Font = Enum.Font.GothamBold
+    TextLabel_197.TextSize = 16
+    local UICorner_198 = Instance.new("UICorner", TextLabel_197)
+    UICorner_198.CornerRadius = UDim.new(0, 6)
+    local TextButton_199 = Instance.new("TextButton", Frame_189)
+    TextButton_199.Size = UDim2.new(0, 60, 0, 28)
+    TextButton_199.Position = UDim2.new(1, -70, 0, 85)
+    TextButton_199.BackgroundColor3 = Color3.fromRGB(0, 100, 180)
+    TextButton_199.Text = "- VEL"
+    TextButton_199.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextButton_199.Font = Enum.Font.GothamBold
+    TextButton_199.TextSize = 12
+    local UICorner_200 = Instance.new("UICorner", TextButton_199)
+    UICorner_200.CornerRadius = UDim.new(0, 6)
+    local conn_201 = TextButton_193.Activated:Connect(function()
+        local Humanoid_202 = obj:FindFirstChildOfClass("Humanoid")
+        task.spawn(function()
+            RunService_2.Heartbeat:Wait()
+        end)
+        local ok_49, err_50 = pcall(function()
+            local SetStateEnabled_203 =
+                Humanoid_202:SetStateEnabled(Enum.HumanoidStateType.Climbing, false)
+        end)
+        local ok_51, err_52 = pcall(function()
+            local SetStateEnabled_204 =
+                Humanoid_202:SetStateEnabled(Enum.HumanoidStateType.FallingDown, false)
+        end)
+        local ok_53, err_54 = pcall(function()
+            local SetStateEnabled_205 =
+                Humanoid_202:SetStateEnabled(Enum.HumanoidStateType.Flying, false)
+        end)
+        local ok_55, err_56 = pcall(function()
+            local SetStateEnabled_206 =
+                Humanoid_202:SetStateEnabled(Enum.HumanoidStateType.Freefall, false)
+        end)
+        local ok_57, err_58 = pcall(function()
+            local SetStateEnabled_207 =
+                Humanoid_202:SetStateEnabled(Enum.HumanoidStateType.GettingUp, false)
+        end)
+        local ok_59, err_60 = pcall(function()
+            local SetStateEnabled_208 =
+                Humanoid_202:SetStateEnabled(Enum.HumanoidStateType.Jumping, false)
+        end)
+        local ok_61, err_62 = pcall(function()
+            local SetStateEnabled_209 =
+                Humanoid_202:SetStateEnabled(Enum.HumanoidStateType.Landed, false)
+        end)
+        local ok_63, err_64 = pcall(function()
+            local SetStateEnabled_210 =
+                Humanoid_202:SetStateEnabled(Enum.HumanoidStateType.Physics, false)
+        end)
+        local ok_65, err_66 = pcall(function()
+            local SetStateEnabled_211 =
+                Humanoid_202:SetStateEnabled(Enum.HumanoidStateType.PlatformStanding, false)
+        end)
+        local ok_67, err_68 = pcall(function()
+            local SetStateEnabled_212 =
+                Humanoid_202:SetStateEnabled(Enum.HumanoidStateType.Ragdoll, false)
+        end)
+        local ok_69, err_70 = pcall(function()
+            local SetStateEnabled_213 =
+                Humanoid_202:SetStateEnabled(Enum.HumanoidStateType.Running, false)
+        end)
+        local ok_71, err_72 = pcall(function()
+            local SetStateEnabled_214 =
+                Humanoid_202:SetStateEnabled(Enum.HumanoidStateType.RunningNoPhysics, false)
+        end)
+        local ok_73, err_74 = pcall(function()
+            local SetStateEnabled_215 =
+                Humanoid_202:SetStateEnabled(Enum.HumanoidStateType.Seated, false)
+        end)
+        local ok_75, err_76 = pcall(function()
+            local SetStateEnabled_216 =
+                Humanoid_202:SetStateEnabled(Enum.HumanoidStateType.StrafingNoPhysics, false)
+        end)
+        local ok_77, err_78 = pcall(function()
+            local SetStateEnabled_217 =
+                Humanoid_202:SetStateEnabled(Enum.HumanoidStateType.Swimming, false)
+        end)
+        Humanoid_202:ChangeState(Enum.HumanoidStateType.Swimming)
+        Humanoid_202.PlatformStand = true
+    end)
+    local conn_218 = TextButton_195.Activated:Connect(function()
+        TextLabel_197.Text = "2"
+        task.wait(0.05)
+        task.delay(0, function() end)
+        task.spawn(function()
+            local Humanoid_219 = obj:FindFirstChildOfClass("Humanoid")
+            RunService_2.Heartbeat:Wait()
+        end)
+        task.spawn(function()
+            local Humanoid_220 = obj:FindFirstChildOfClass("Humanoid")
+            RunService_2.Heartbeat:Wait()
+        end)
+    end)
+    local conn_221 = TextButton_199.Activated:Connect(function()
+        TextLabel_197.Text = "1"
+        task.wait(0.05)
+        task.delay(0, function() end)
+        task.delay(0, function() end)
+        task.spawn(function()
+            local Humanoid_222 = obj:FindFirstChildOfClass("Humanoid")
+            RunService_2.Heartbeat:Wait()
+        end)
+    end)
+    local conn_223 = LocalPlayer.CharacterAdded:Connect(function(character)
+        task.wait(0.7)
+        task.delay(0, function()
+            RunService_2.Heartbeat:Wait()
+        end)
+        task.delay(0, function()
+            RunService_2.Heartbeat:Wait()
+        end)
+        task.delay(0, function()
+            RunService_2.Heartbeat:Wait()
+        end)
+        task.delay(0, function()
+            RunService_2.Heartbeat:Wait()
+        end)
+        task.delay(0, function()
+            RunService_2.Heartbeat:Wait()
+        end)
+        task.delay(0, function()
+            RunService_2.Heartbeat:Wait()
+        end)
+        task.delay(0, function()
+            RunService_2.Heartbeat:Wait()
+        end)
+        task.delay(0, function()
+            RunService_2.Heartbeat:Wait()
+        end)
+        task.delay(0, function()
+            RunService_2.Heartbeat:Wait()
+        end)
+        task.delay(0, function()
+            RunService_2.Heartbeat:Wait()
+        end)
+        task.delay(0, function()
+            RunService_2.Heartbeat:Wait()
+        end)
+        task.delay(0, function()
+            RunService_2.Heartbeat:Wait()
+        end)
+        task.delay(0, function()
+            RunService_2.Heartbeat:Wait()
+        end)
+        task.delay(0, function()
+            RunService_2.Heartbeat:Wait()
+        end)
+        task.delay(0, function()
+            RunService_2.Heartbeat:Wait()
+        end)
+        task.delay(0, function()
+            RunService_2.Heartbeat:Wait()
+        end)
+        task.delay(0, function()
+            RunService_2.Heartbeat:Wait()
+        end)
+        task.delay(0, function()
+            RunService_2.Heartbeat:Wait()
+        end)
+        task.delay(0, function()
+            RunService_2.Heartbeat:Wait()
+        end)
+        task.delay(0, function()
+            RunService_2.Heartbeat:Wait()
+        end)
+        task.delay(0, function()
+            RunService_2.Heartbeat:Wait()
+        end)
+        task.delay(0, function()
+            RunService_2.Heartbeat:Wait()
+        end)
+        task.delay(0, function()
+            RunService_2.Heartbeat:Wait()
+        end)
+        task.delay(0, function()
+            RunService_2.Heartbeat:Wait()
+        end)
+        task.delay(0, function()
+            RunService_2.Heartbeat:Wait()
+        end)
+        task.delay(0, function()
+            RunService_2.Heartbeat:Wait()
+        end)
+        task.delay(0, function()
+            RunService_2.Heartbeat:Wait()
+        end)
+        task.delay(0, function()
+            RunService_2.Heartbeat:Wait()
+        end)
+        task.delay(0, function()
+            RunService_2.Heartbeat:Wait()
+        end)
+        task.delay(0, function()
+            RunService_2.Heartbeat:Wait()
+        end)
+        task.delay(0, function()
+            RunService_2.Heartbeat:Wait()
+        end)
+        task.delay(0, function()
+            RunService_2.Heartbeat:Wait()
+        end)
+        task.delay(0, function()
+            RunService_2.Heartbeat:Wait()
+        end)
+        task.delay(0, function()
+            RunService_2.Heartbeat:Wait()
+        end)
+        task.delay(0, function()
+            RunService_2.Heartbeat:Wait()
+        end)
+        task.delay(0, function()
+            RunService_2.Heartbeat:Wait()
+        end)
+        task.delay(0, function()
+            RunService_2.Heartbeat:Wait()
+        end)
+        task.delay(0, function()
+            RunService_2.Heartbeat:Wait()
+        end)
+        task.delay(0, function()
+            RunService_2.Heartbeat:Wait()
+        end)
+        task.delay(0, function()
+            RunService_2.Heartbeat:Wait()
+        end)
+        task.delay(0, function()
+            RunService_2.Heartbeat:Wait()
+        end)
+        task.delay(0, function()
+            RunService_2.Heartbeat:Wait()
+        end)
+        local Humanoid_224 = workspace:FindFirstChild("Humanoid")
+        Humanoid_224.PlatformStand = false
+        local Humanoid_225 = obj:FindFirstChildOfClass("Humanoid")
+        local ok_79, err_80 = pcall(function()
+            local SetStateEnabled_226 =
+                Humanoid_225:SetStateEnabled(Enum.HumanoidStateType.Climbing, true)
+        end)
+        local ok_81, err_82 = pcall(function()
+            local SetStateEnabled_227 =
+                Humanoid_225:SetStateEnabled(Enum.HumanoidStateType.FallingDown, true)
+        end)
+        local ok_83, err_84 = pcall(function()
+            local SetStateEnabled_228 =
+                Humanoid_225:SetStateEnabled(Enum.HumanoidStateType.Flying, true)
+        end)
+        local ok_85, err_86 = pcall(function()
+            local SetStateEnabled_229 =
+                Humanoid_225:SetStateEnabled(Enum.HumanoidStateType.Freefall, true)
+        end)
+        local ok_87, err_88 = pcall(function()
+            local SetStateEnabled_230 =
+                Humanoid_225:SetStateEnabled(Enum.HumanoidStateType.GettingUp, true)
+        end)
+        local ok_89, err_90 = pcall(function()
+            local SetStateEnabled_231 =
+                Humanoid_225:SetStateEnabled(Enum.HumanoidStateType.Jumping, true)
+        end)
+        local ok_91, err_92 = pcall(function()
+            local SetStateEnabled_232 =
+                Humanoid_225:SetStateEnabled(Enum.HumanoidStateType.Landed, true)
+        end)
+        local ok_93, err_94 = pcall(function()
+            local SetStateEnabled_233 =
+                Humanoid_225:SetStateEnabled(Enum.HumanoidStateType.Physics, true)
+        end)
+        local ok_95, err_96 = pcall(function()
+            local SetStateEnabled_234 =
+                Humanoid_225:SetStateEnabled(Enum.HumanoidStateType.PlatformStanding, true)
+        end)
+        local ok_97, err_98 = pcall(function()
+            local SetStateEnabled_235 =
+                Humanoid_225:SetStateEnabled(Enum.HumanoidStateType.Ragdoll, true)
+        end)
+        local ok_99, err_100 = pcall(function()
+            local SetStateEnabled_236 =
+                Humanoid_225:SetStateEnabled(Enum.HumanoidStateType.Running, true)
+        end)
+        local ok_101, err_102 = pcall(function()
+            local SetStateEnabled_237 =
+                Humanoid_225:SetStateEnabled(Enum.HumanoidStateType.RunningNoPhysics, true)
+        end)
+        local ok_103, err_104 = pcall(function()
+            local SetStateEnabled_238 =
+                Humanoid_225:SetStateEnabled(Enum.HumanoidStateType.Seated, true)
+        end)
+        local ok_105, err_106 = pcall(function()
+            local SetStateEnabled_239 =
+                Humanoid_225:SetStateEnabled(Enum.HumanoidStateType.StrafingNoPhysics, true)
+        end)
+        local ok_107, err_108 = pcall(function()
+            local SetStateEnabled_240 =
+                Humanoid_225:SetStateEnabled(Enum.HumanoidStateType.Swimming, true)
+        end)
+        Humanoid_225.PlatformStand = false
+        local ok_109, err_110 = pcall(function()
+            Humanoid_225:ChangeState(Enum.HumanoidStateType.RunningNoPhysics)
+        end)
+        local Animate_241 = workspace:FindFirstChild("Animate")
+        Animate_241.Disabled = false
+        TextButton_193.Text = "ATIVAR FLY"
+        TextButton_193.BackgroundColor3 = Color3.fromRGB(0, 180, 100)
+    end)
+end)
+local TextLabel_242 = Instance.new("TextLabel", ScrollingFrame_39)
+TextLabel_242.Size = UDim2.new(1, -10, 0, 20)
+TextLabel_242.Position = UDim2.new(0, 5, 0, 320)
+TextLabel_242.BackgroundTransparency = 1
+TextLabel_242.Text = "Limite de Vida 10"
+TextLabel_242.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextLabel_242.Font = Enum.Font.Gotham
+TextLabel_242.TextSize = 14
+TextLabel_242.TextXAlignment = Enum.TextXAlignment.Left
+local TextBox_243 = Instance.new("TextBox", ScrollingFrame_39)
+TextBox_243.Size = UDim2.new(1, -10, 0, 20)
+TextBox_243.Position = UDim2.new(0, 5, 0, 340)
+TextBox_243.BackgroundColor3 = Color3.fromRGB(0, 120, 255)
+TextBox_243.Text = "10"
+TextBox_243.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextBox_243.Font = Enum.Font.Gotham
+TextBox_243.TextSize = 14
+local UICorner_244 = Instance.new("UICorner", TextBox_243)
+UICorner_244.CornerRadius = UDim.new(0, 4)
+local conn_245 = TextBox_243.FocusLost:Connect(function(enterPressed, input) end)
+ScrollingFrame_39.CanvasSize = UDim2.new(0, 0, 0, 360)
+local TextButton_246 = Instance.new("TextButton", ScrollingFrame_44)
+TextButton_246.Size = UDim2.new(0.85, -10, 0, 30)
+TextButton_246.Position = UDim2.new(0, 5, 0, 0)
+TextButton_246.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+TextButton_246.Text = "ESP Ativar"
+TextButton_246.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextButton_246.Font = Enum.Font.Gotham
+TextButton_246.TextSize = 14
+local UICorner_247 = Instance.new("UICorner", TextButton_246)
+UICorner_247.CornerRadius = UDim.new(0, 4)
+local TextButton_248 = Instance.new("TextButton", ScrollingFrame_44)
+TextButton_248.Size = UDim2.new(0.15, -5, 0, 30)
+TextButton_248.Position = UDim2.new(0.85, 0, 0, 0)
+TextButton_248.BackgroundColor3 = Color3.fromRGB(0, 100, 200)
+TextButton_248.Text = ""
+local UICorner_249 = Instance.new("UICorner", TextButton_248)
+UICorner_249.CornerRadius = UDim.new(0, 4)
+local conn_250 = TextButton_248.MouseButton1Click:Connect(function()
+    TextButton_248.BackgroundColor3 = Color3.fromRGB(0, 120, 255)
+    for _i, _v in pairs({ nil }) do
+    end
+    local ScreenGui_251 = Instance.new("ScreenGui", CoreGui_5)
+    ScreenGui_251.Name = "NotifyGui"
+    local Frame_252 = Instance.new("Frame", ScreenGui_251)
+    Frame_252.Size = UDim2.new(0, 200, 0, 80)
+    Frame_252.Position = UDim2.new(0.5, -100, 0.1, 0)
+    Frame_252.BackgroundColor3 = Color3.fromRGB(0, 50, 100)
+    Frame_252.BorderSizePixel = 0
+    local UICorner_253 = Instance.new("UICorner", Frame_252)
+    UICorner_253.CornerRadius = UDim.new(0, 6)
+    local TextLabel_254 = Instance.new("TextLabel", Frame_252)
+    TextLabel_254.Size = UDim2.new(1, 0, 0, 20)
+    TextLabel_254.BackgroundTransparency = 1
+    TextLabel_254.Text = "ESP"
+    TextLabel_254.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_254.Font = Enum.Font.GothamBold
+    TextLabel_254.TextSize = 14
+    local TextLabel_255 = Instance.new("TextLabel", Frame_252)
+    TextLabel_255.Size = UDim2.new(1, 0, 0, 60)
+    TextLabel_255.Position = UDim2.new(0, 0, 0, 20)
+    TextLabel_255.BackgroundTransparency = 1
+    TextLabel_255.Text = "Ativado!"
+    TextLabel_255.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_255.Font = Enum.Font.Gotham
+    TextLabel_255.TextSize = 12
+    TextLabel_255.TextWrapped = true
+end)
+local TextButton_256 = Instance.new("TextButton", ScrollingFrame_44)
+TextButton_256.Size = UDim2.new(0.85, -10, 0, 30)
+TextButton_256.Position = UDim2.new(0, 5, 0, 40)
+TextButton_256.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+TextButton_256.Text = "Hitbox"
+TextButton_256.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextButton_256.Font = Enum.Font.Gotham
+TextButton_256.TextSize = 14
+local UICorner_257 = Instance.new("UICorner", TextButton_256)
+UICorner_257.CornerRadius = UDim.new(0, 4)
+local TextButton_258 = Instance.new("TextButton", ScrollingFrame_44)
+TextButton_258.Size = UDim2.new(0.15, -5, 0, 30)
+TextButton_258.Position = UDim2.new(0.85, 0, 0, 40)
+TextButton_258.BackgroundColor3 = Color3.fromRGB(0, 100, 200)
+TextButton_258.Text = ""
+local UICorner_259 = Instance.new("UICorner", TextButton_258)
+UICorner_259.CornerRadius = UDim.new(0, 4)
+local conn_260 = TextButton_258.MouseButton1Click:Connect(function()
+    TextButton_258.BackgroundColor3 = Color3.fromRGB(0, 120, 255)
+    local ScreenGui_261 = Instance.new("ScreenGui", CoreGui_5)
+    ScreenGui_261.Name = "NotifyGui"
+    local Frame_262 = Instance.new("Frame", ScreenGui_261)
+    Frame_262.Size = UDim2.new(0, 200, 0, 80)
+    Frame_262.Position = UDim2.new(0.5, -100, 0.1, 0)
+    Frame_262.BackgroundColor3 = Color3.fromRGB(0, 50, 100)
+    Frame_262.BorderSizePixel = 0
+    local UICorner_263 = Instance.new("UICorner", Frame_262)
+    UICorner_263.CornerRadius = UDim.new(0, 6)
+    local TextLabel_264 = Instance.new("TextLabel", Frame_262)
+    TextLabel_264.Size = UDim2.new(1, 0, 0, 20)
+    TextLabel_264.BackgroundTransparency = 1
+    TextLabel_264.Text = "Hitbox"
+    TextLabel_264.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_264.Font = Enum.Font.GothamBold
+    TextLabel_264.TextSize = 14
+    local TextLabel_265 = Instance.new("TextLabel", Frame_262)
+    TextLabel_265.Size = UDim2.new(1, 0, 0, 60)
+    TextLabel_265.Position = UDim2.new(0, 0, 0, 20)
+    TextLabel_265.BackgroundTransparency = 1
+    TextLabel_265.Text = "Ativado!"
+    TextLabel_265.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_265.Font = Enum.Font.Gotham
+    TextLabel_265.TextSize = 12
+    TextLabel_265.TextWrapped = true
+end)
+local TextLabel_266 = Instance.new("TextLabel", ScrollingFrame_44)
+TextLabel_266.Size = UDim2.new(1, -10, 0, 20)
+TextLabel_266.Position = UDim2.new(0, 5, 0, 80)
+TextLabel_266.BackgroundTransparency = 1
+TextLabel_266.Text = "Tamanho Da Hitbox 5"
+TextLabel_266.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextLabel_266.Font = Enum.Font.Gotham
+TextLabel_266.TextSize = 14
+TextLabel_266.TextXAlignment = Enum.TextXAlignment.Left
+local TextBox_267 = Instance.new("TextBox", ScrollingFrame_44)
+TextBox_267.Size = UDim2.new(1, -10, 0, 20)
+TextBox_267.Position = UDim2.new(0, 5, 0, 100)
+TextBox_267.BackgroundColor3 = Color3.fromRGB(0, 120, 255)
+TextBox_267.Text = "5"
+TextBox_267.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextBox_267.Font = Enum.Font.Gotham
+TextBox_267.TextSize = 14
+local UICorner_268 = Instance.new("UICorner", TextBox_267)
+UICorner_268.CornerRadius = UDim.new(0, 4)
+local conn_269 = TextBox_267.FocusLost:Connect(function(enterPressed, input) end)
+local TextLabel_270 = Instance.new("TextLabel", ScrollingFrame_44)
+TextLabel_270.Size = UDim2.new(1, -10, 0, 20)
+TextLabel_270.Position = UDim2.new(0, 5, 0, 120)
+TextLabel_270.BackgroundTransparency = 1
+TextLabel_270.Text = "Transparencia Hitbox 0.2"
+TextLabel_270.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextLabel_270.Font = Enum.Font.Gotham
+TextLabel_270.TextSize = 14
+TextLabel_270.TextXAlignment = Enum.TextXAlignment.Left
+local TextBox_271 = Instance.new("TextBox", ScrollingFrame_44)
+TextBox_271.Size = UDim2.new(1, -10, 0, 20)
+TextBox_271.Position = UDim2.new(0, 5, 0, 140)
+TextBox_271.BackgroundColor3 = Color3.fromRGB(0, 120, 255)
+TextBox_271.Text = "0.2"
+TextBox_271.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextBox_271.Font = Enum.Font.Gotham
+TextBox_271.TextSize = 14
+local UICorner_272 = Instance.new("UICorner", TextBox_271)
+UICorner_272.CornerRadius = UDim.new(0, 4)
+local conn_273 = TextBox_271.FocusLost:Connect(function(enterPressed, input) end)
+ScrollingFrame_44.CanvasSize = UDim2.new(0, 0, 0, 160)
+local TextButton_274 = Instance.new("TextButton", ScrollingFrame_49)
+TextButton_274.Size = UDim2.new(1, -10, 0, 30)
+TextButton_274.Position = UDim2.new(0, 5, 0, 0)
+TextButton_274.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+TextButton_274.Text = "Praca"
+TextButton_274.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextButton_274.Font = Enum.Font.Gotham
+TextButton_274.TextSize = 14
+local UICorner_275 = Instance.new("UICorner", TextButton_274)
+UICorner_275.CornerRadius = UDim.new(0, 4)
+local conn_276 = TextButton_274.MouseButton1Click:Connect(function()
+    local ok_111, err_112 = pcall(function()
+        local HumanoidRootPart_277 = workspace:FindFirstChild("HumanoidRootPart")
+        HumanoidRootPart_277.CFrame = CFrame.new(-291.58, 3.263, 342.193)
+    end)
+    local ScreenGui_278 = Instance.new("ScreenGui", CoreGui_5)
+    ScreenGui_278.Name = "NotifyGui"
+    local Frame_279 = Instance.new("Frame", ScreenGui_278)
+    Frame_279.Size = UDim2.new(0, 200, 0, 80)
+    Frame_279.Position = UDim2.new(0.5, -100, 0.1, 0)
+    Frame_279.BackgroundColor3 = Color3.fromRGB(0, 50, 100)
+    Frame_279.BorderSizePixel = 0
+    local UICorner_280 = Instance.new("UICorner", Frame_279)
+    UICorner_280.CornerRadius = UDim.new(0, 6)
+    local TextLabel_281 = Instance.new("TextLabel", Frame_279)
+    TextLabel_281.Size = UDim2.new(1, 0, 0, 20)
+    TextLabel_281.BackgroundTransparency = 1
+    TextLabel_281.Text = "Teleport"
+    TextLabel_281.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_281.Font = Enum.Font.GothamBold
+    TextLabel_281.TextSize = 14
+    local TextLabel_282 = Instance.new("TextLabel", Frame_279)
+    TextLabel_282.Size = UDim2.new(1, 0, 0, 60)
+    TextLabel_282.Position = UDim2.new(0, 0, 0, 20)
+    TextLabel_282.BackgroundTransparency = 1
+    TextLabel_282.Text = "Teleportado para Praca!"
+    TextLabel_282.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_282.Font = Enum.Font.Gotham
+    TextLabel_282.TextSize = 12
+    TextLabel_282.TextWrapped = true
+end)
+local TextButton_283 = Instance.new("TextButton", ScrollingFrame_49)
+TextButton_283.Size = UDim2.new(1, -10, 0, 30)
+TextButton_283.Position = UDim2.new(0, 5, 0, 40)
+TextButton_283.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+TextButton_283.Text = "Gas"
+TextButton_283.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextButton_283.Font = Enum.Font.Gotham
+TextButton_283.TextSize = 14
+local UICorner_284 = Instance.new("UICorner", TextButton_283)
+UICorner_284.CornerRadius = UDim.new(0, 4)
+local conn_285 = TextButton_283.MouseButton1Click:Connect(function()
+    local ok_113, err_114 = pcall(function()
+        HumanoidRootPart_277.CFrame = CFrame.new(-469.959, 3.2535, -54.3936)
+    end)
+    local ScreenGui_286 = Instance.new("ScreenGui", CoreGui_5)
+    ScreenGui_286.Name = "NotifyGui"
+    local Frame_287 = Instance.new("Frame", ScreenGui_286)
+    Frame_287.Size = UDim2.new(0, 200, 0, 80)
+    Frame_287.Position = UDim2.new(0.5, -100, 0.1, 0)
+    Frame_287.BackgroundColor3 = Color3.fromRGB(0, 50, 100)
+    Frame_287.BorderSizePixel = 0
+    local UICorner_288 = Instance.new("UICorner", Frame_287)
+    UICorner_288.CornerRadius = UDim.new(0, 6)
+    local TextLabel_289 = Instance.new("TextLabel", Frame_287)
+    TextLabel_289.Size = UDim2.new(1, 0, 0, 20)
+    TextLabel_289.BackgroundTransparency = 1
+    TextLabel_289.Text = "Teleport"
+    TextLabel_289.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_289.Font = Enum.Font.GothamBold
+    TextLabel_289.TextSize = 14
+    local TextLabel_290 = Instance.new("TextLabel", Frame_287)
+    TextLabel_290.Size = UDim2.new(1, 0, 0, 60)
+    TextLabel_290.Position = UDim2.new(0, 0, 0, 20)
+    TextLabel_290.BackgroundTransparency = 1
+    TextLabel_290.Text = "Teleportado para Gas!"
+    TextLabel_290.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_290.Font = Enum.Font.Gotham
+    TextLabel_290.TextSize = 12
+    TextLabel_290.TextWrapped = true
+end)
+local TextButton_291 = Instance.new("TextButton", ScrollingFrame_49)
+TextButton_291.Size = UDim2.new(1, -10, 0, 30)
+TextButton_291.Position = UDim2.new(0, 5, 0, 80)
+TextButton_291.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+TextButton_291.Text = "HP"
+TextButton_291.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextButton_291.Font = Enum.Font.Gotham
+TextButton_291.TextSize = 14
+local UICorner_292 = Instance.new("UICorner", TextButton_291)
+UICorner_292.CornerRadius = UDim.new(0, 4)
+local conn_293 = TextButton_291.MouseButton1Click:Connect(function()
+    local ok_115, err_116 = pcall(function()
+        HumanoidRootPart_277.CFrame = CFrame.new(-543.44, 3.263, 645.169)
+    end)
+    local ScreenGui_294 = Instance.new("ScreenGui", CoreGui_5)
+    ScreenGui_294.Name = "NotifyGui"
+    local Frame_295 = Instance.new("Frame", ScreenGui_294)
+    Frame_295.Size = UDim2.new(0, 200, 0, 80)
+    Frame_295.Position = UDim2.new(0.5, -100, 0.1, 0)
+    Frame_295.BackgroundColor3 = Color3.fromRGB(0, 50, 100)
+    Frame_295.BorderSizePixel = 0
+    local UICorner_296 = Instance.new("UICorner", Frame_295)
+    UICorner_296.CornerRadius = UDim.new(0, 6)
+    local TextLabel_297 = Instance.new("TextLabel", Frame_295)
+    TextLabel_297.Size = UDim2.new(1, 0, 0, 20)
+    TextLabel_297.BackgroundTransparency = 1
+    TextLabel_297.Text = "Teleport"
+    TextLabel_297.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_297.Font = Enum.Font.GothamBold
+    TextLabel_297.TextSize = 14
+    local TextLabel_298 = Instance.new("TextLabel", Frame_295)
+    TextLabel_298.Size = UDim2.new(1, 0, 0, 60)
+    TextLabel_298.Position = UDim2.new(0, 0, 0, 20)
+    TextLabel_298.BackgroundTransparency = 1
+    TextLabel_298.Text = "Teleportado para HP!"
+    TextLabel_298.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_298.Font = Enum.Font.Gotham
+    TextLabel_298.TextSize = 12
+    TextLabel_298.TextWrapped = true
+end)
+local TextButton_299 = Instance.new("TextButton", ScrollingFrame_49)
+TextButton_299.Size = UDim2.new(1, -10, 0, 30)
+TextButton_299.Position = UDim2.new(0, 5, 0, 120)
+TextButton_299.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+TextButton_299.Text = "Tabacaria"
+TextButton_299.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextButton_299.Font = Enum.Font.Gotham
+TextButton_299.TextSize = 14
+local UICorner_300 = Instance.new("UICorner", TextButton_299)
+UICorner_300.CornerRadius = UDim.new(0, 4)
+local conn_301 = TextButton_299.MouseButton1Click:Connect(function()
+    local ok_117, err_118 = pcall(function()
+        HumanoidRootPart_277.CFrame = CFrame.new(-83.1141, 13.1431, 74.7073)
+    end)
+    local ScreenGui_302 = Instance.new("ScreenGui", CoreGui_5)
+    ScreenGui_302.Name = "NotifyGui"
+    local Frame_303 = Instance.new("Frame", ScreenGui_302)
+    Frame_303.Size = UDim2.new(0, 200, 0, 80)
+    Frame_303.Position = UDim2.new(0.5, -100, 0.1, 0)
+    Frame_303.BackgroundColor3 = Color3.fromRGB(0, 50, 100)
+    Frame_303.BorderSizePixel = 0
+    local UICorner_304 = Instance.new("UICorner", Frame_303)
+    UICorner_304.CornerRadius = UDim.new(0, 6)
+    local TextLabel_305 = Instance.new("TextLabel", Frame_303)
+    TextLabel_305.Size = UDim2.new(1, 0, 0, 20)
+    TextLabel_305.BackgroundTransparency = 1
+    TextLabel_305.Text = "Teleport"
+    TextLabel_305.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_305.Font = Enum.Font.GothamBold
+    TextLabel_305.TextSize = 14
+    local TextLabel_306 = Instance.new("TextLabel", Frame_303)
+    TextLabel_306.Size = UDim2.new(1, 0, 0, 60)
+    TextLabel_306.Position = UDim2.new(0, 0, 0, 20)
+    TextLabel_306.BackgroundTransparency = 1
+    TextLabel_306.Text = "Teleportado para Tabacaria!"
+    TextLabel_306.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_306.Font = Enum.Font.Gotham
+    TextLabel_306.TextSize = 12
+    TextLabel_306.TextWrapped = true
+end)
+local TextButton_307 = Instance.new("TextButton", ScrollingFrame_49)
+TextButton_307.Size = UDim2.new(1, -10, 0, 30)
+TextButton_307.Position = UDim2.new(0, 5, 0, 160)
+TextButton_307.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+TextButton_307.Text = "Garagem"
+TextButton_307.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextButton_307.Font = Enum.Font.Gotham
+TextButton_307.TextSize = 14
+local UICorner_308 = Instance.new("UICorner", TextButton_307)
+UICorner_308.CornerRadius = UDim.new(0, 4)
+local conn_309 = TextButton_307.MouseButton1Click:Connect(function()
+    local ok_119, err_120 = pcall(function()
+        HumanoidRootPart_277.CFrame = CFrame.new(-466.87, 7.64567, 350.243)
+    end)
+    local ScreenGui_310 = Instance.new("ScreenGui", CoreGui_5)
+    ScreenGui_310.Name = "NotifyGui"
+    local Frame_311 = Instance.new("Frame", ScreenGui_310)
+    Frame_311.Size = UDim2.new(0, 200, 0, 80)
+    Frame_311.Position = UDim2.new(0.5, -100, 0.1, 0)
+    Frame_311.BackgroundColor3 = Color3.fromRGB(0, 50, 100)
+    Frame_311.BorderSizePixel = 0
+    local UICorner_312 = Instance.new("UICorner", Frame_311)
+    UICorner_312.CornerRadius = UDim.new(0, 6)
+    local TextLabel_313 = Instance.new("TextLabel", Frame_311)
+    TextLabel_313.Size = UDim2.new(1, 0, 0, 20)
+    TextLabel_313.BackgroundTransparency = 1
+    TextLabel_313.Text = "Teleport"
+    TextLabel_313.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_313.Font = Enum.Font.GothamBold
+    TextLabel_313.TextSize = 14
+    local TextLabel_314 = Instance.new("TextLabel", Frame_311)
+    TextLabel_314.Size = UDim2.new(1, 0, 0, 60)
+    TextLabel_314.Position = UDim2.new(0, 0, 0, 20)
+    TextLabel_314.BackgroundTransparency = 1
+    TextLabel_314.Text = "Teleportado para Garagem!"
+    TextLabel_314.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_314.Font = Enum.Font.Gotham
+    TextLabel_314.TextSize = 12
+    TextLabel_314.TextWrapped = true
+end)
+local TextButton_315 = Instance.new("TextButton", ScrollingFrame_49)
+TextButton_315.Size = UDim2.new(1, -10, 0, 30)
+TextButton_315.Position = UDim2.new(0, 5, 0, 200)
+TextButton_315.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+TextButton_315.Text = "Concessionaria"
+TextButton_315.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextButton_315.Font = Enum.Font.Gotham
+TextButton_315.TextSize = 14
+local UICorner_316 = Instance.new("UICorner", TextButton_315)
+UICorner_316.CornerRadius = UDim.new(0, 4)
+local conn_317 = TextButton_315.MouseButton1Click:Connect(function()
+    local ok_121, err_122 = pcall(function()
+        HumanoidRootPart_277.CFrame = CFrame.new(-91.3903, 8.07137, 520.355)
+    end)
+    local ScreenGui_318 = Instance.new("ScreenGui", CoreGui_5)
+    ScreenGui_318.Name = "NotifyGui"
+    local Frame_319 = Instance.new("Frame", ScreenGui_318)
+    Frame_319.Size = UDim2.new(0, 200, 0, 80)
+    Frame_319.Position = UDim2.new(0.5, -100, 0.1, 0)
+    Frame_319.BackgroundColor3 = Color3.fromRGB(0, 50, 100)
+    Frame_319.BorderSizePixel = 0
+    local UICorner_320 = Instance.new("UICorner", Frame_319)
+    UICorner_320.CornerRadius = UDim.new(0, 6)
+    local TextLabel_321 = Instance.new("TextLabel", Frame_319)
+    TextLabel_321.Size = UDim2.new(1, 0, 0, 20)
+    TextLabel_321.BackgroundTransparency = 1
+    TextLabel_321.Text = "Teleport"
+    TextLabel_321.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_321.Font = Enum.Font.GothamBold
+    TextLabel_321.TextSize = 14
+    local TextLabel_322 = Instance.new("TextLabel", Frame_319)
+    TextLabel_322.Size = UDim2.new(1, 0, 0, 60)
+    TextLabel_322.Position = UDim2.new(0, 0, 0, 20)
+    TextLabel_322.BackgroundTransparency = 1
+    TextLabel_322.Text = "Teleportado para Concessionaria!"
+    TextLabel_322.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_322.Font = Enum.Font.Gotham
+    TextLabel_322.TextSize = 12
+    TextLabel_322.TextWrapped = true
+end)
+local TextButton_323 = Instance.new("TextButton", ScrollingFrame_49)
+TextButton_323.Size = UDim2.new(1, -10, 0, 30)
+TextButton_323.Position = UDim2.new(0, 5, 0, 240)
+TextButton_323.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+TextButton_323.Text = "Gari"
+TextButton_323.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextButton_323.Font = Enum.Font.Gotham
+TextButton_323.TextSize = 14
+local UICorner_324 = Instance.new("UICorner", TextButton_323)
+UICorner_324.CornerRadius = UDim.new(0, 4)
+local conn_325 = TextButton_323.MouseButton1Click:Connect(function()
+    local ok_123, err_124 = pcall(function()
+        HumanoidRootPart_277.CFrame = CFrame.new(-518.673, 3.1675, -1.16962)
+    end)
+    local ScreenGui_326 = Instance.new("ScreenGui", CoreGui_5)
+    ScreenGui_326.Name = "NotifyGui"
+    local Frame_327 = Instance.new("Frame", ScreenGui_326)
+    Frame_327.Size = UDim2.new(0, 200, 0, 80)
+    Frame_327.Position = UDim2.new(0.5, -100, 0.1, 0)
+    Frame_327.BackgroundColor3 = Color3.fromRGB(0, 50, 100)
+    Frame_327.BorderSizePixel = 0
+    local UICorner_328 = Instance.new("UICorner", Frame_327)
+    UICorner_328.CornerRadius = UDim.new(0, 6)
+    local TextLabel_329 = Instance.new("TextLabel", Frame_327)
+    TextLabel_329.Size = UDim2.new(1, 0, 0, 20)
+    TextLabel_329.BackgroundTransparency = 1
+    TextLabel_329.Text = "Teleport"
+    TextLabel_329.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_329.Font = Enum.Font.GothamBold
+    TextLabel_329.TextSize = 14
+    local TextLabel_330 = Instance.new("TextLabel", Frame_327)
+    TextLabel_330.Size = UDim2.new(1, 0, 0, 60)
+    TextLabel_330.Position = UDim2.new(0, 0, 0, 20)
+    TextLabel_330.BackgroundTransparency = 1
+    TextLabel_330.Text = "Teleportado para Gari!"
+    TextLabel_330.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_330.Font = Enum.Font.Gotham
+    TextLabel_330.TextSize = 12
+    TextLabel_330.TextWrapped = true
+end)
+local TextButton_331 = Instance.new("TextButton", ScrollingFrame_49)
+TextButton_331.Size = UDim2.new(1, -10, 0, 30)
+TextButton_331.Position = UDim2.new(0, 5, 0, 280)
+TextButton_331.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+TextButton_331.Text = "Imobiliaria"
+TextButton_331.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextButton_331.Font = Enum.Font.Gotham
+TextButton_331.TextSize = 14
+local UICorner_332 = Instance.new("UICorner", TextButton_331)
+UICorner_332.CornerRadius = UDim.new(0, 4)
+local conn_333 = TextButton_331.MouseButton1Click:Connect(function()
+    local ok_125, err_126 = pcall(function()
+        HumanoidRootPart_277.CFrame = CFrame.new(-284.905, 8.26089, -72.2896)
+    end)
+    local ScreenGui_334 = Instance.new("ScreenGui", CoreGui_5)
+    ScreenGui_334.Name = "NotifyGui"
+    local Frame_335 = Instance.new("Frame", ScreenGui_334)
+    Frame_335.Size = UDim2.new(0, 200, 0, 80)
+    Frame_335.Position = UDim2.new(0.5, -100, 0.1, 0)
+    Frame_335.BackgroundColor3 = Color3.fromRGB(0, 50, 100)
+    Frame_335.BorderSizePixel = 0
+    local UICorner_336 = Instance.new("UICorner", Frame_335)
+    UICorner_336.CornerRadius = UDim.new(0, 6)
+    local TextLabel_337 = Instance.new("TextLabel", Frame_335)
+    TextLabel_337.Size = UDim2.new(1, 0, 0, 20)
+    TextLabel_337.BackgroundTransparency = 1
+    TextLabel_337.Text = "Teleport"
+    TextLabel_337.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_337.Font = Enum.Font.GothamBold
+    TextLabel_337.TextSize = 14
+    local TextLabel_338 = Instance.new("TextLabel", Frame_335)
+    TextLabel_338.Size = UDim2.new(1, 0, 0, 60)
+    TextLabel_338.Position = UDim2.new(0, 0, 0, 20)
+    TextLabel_338.BackgroundTransparency = 1
+    TextLabel_338.Text = "Teleportado para Imobiliaria!"
+    TextLabel_338.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_338.Font = Enum.Font.Gotham
+    TextLabel_338.TextSize = 12
+    TextLabel_338.TextWrapped = true
+end)
+local TextButton_339 = Instance.new("TextButton", ScrollingFrame_49)
+TextButton_339.Size = UDim2.new(1, -10, 0, 30)
+TextButton_339.Position = UDim2.new(0, 5, 0, 320)
+TextButton_339.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+TextButton_339.Text = "PM"
+TextButton_339.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextButton_339.Font = Enum.Font.Gotham
+TextButton_339.TextSize = 14
+local UICorner_340 = Instance.new("UICorner", TextButton_339)
+UICorner_340.CornerRadius = UDim.new(0, 4)
+local conn_341 = TextButton_339.MouseButton1Click:Connect(function()
+    local ok_127, err_128 = pcall(function()
+        HumanoidRootPart_277.CFrame = CFrame.new(-980.181, 2.27553, 467.081)
+    end)
+    local ScreenGui_342 = Instance.new("ScreenGui", CoreGui_5)
+    ScreenGui_342.Name = "NotifyGui"
+    local Frame_343 = Instance.new("Frame", ScreenGui_342)
+    Frame_343.Size = UDim2.new(0, 200, 0, 80)
+    Frame_343.Position = UDim2.new(0.5, -100, 0.1, 0)
+    Frame_343.BackgroundColor3 = Color3.fromRGB(0, 50, 100)
+    Frame_343.BorderSizePixel = 0
+    local UICorner_344 = Instance.new("UICorner", Frame_343)
+    UICorner_344.CornerRadius = UDim.new(0, 6)
+    local TextLabel_345 = Instance.new("TextLabel", Frame_343)
+    TextLabel_345.Size = UDim2.new(1, 0, 0, 20)
+    TextLabel_345.BackgroundTransparency = 1
+    TextLabel_345.Text = "Teleport"
+    TextLabel_345.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_345.Font = Enum.Font.GothamBold
+    TextLabel_345.TextSize = 14
+    local TextLabel_346 = Instance.new("TextLabel", Frame_343)
+    TextLabel_346.Size = UDim2.new(1, 0, 0, 60)
+    TextLabel_346.Position = UDim2.new(0, 0, 0, 20)
+    TextLabel_346.BackgroundTransparency = 1
+    TextLabel_346.Text = "Teleportado para PM!"
+    TextLabel_346.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_346.Font = Enum.Font.Gotham
+    TextLabel_346.TextSize = 12
+    TextLabel_346.TextWrapped = true
+end)
+local TextButton_347 = Instance.new("TextButton", ScrollingFrame_49)
+TextButton_347.Size = UDim2.new(1, -10, 0, 30)
+TextButton_347.Position = UDim2.new(0, 5, 0, 360)
+TextButton_347.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+TextButton_347.Text = "PRF"
+TextButton_347.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextButton_347.Font = Enum.Font.Gotham
+TextButton_347.TextSize = 14
+local UICorner_348 = Instance.new("UICorner", TextButton_347)
+UICorner_348.CornerRadius = UDim.new(0, 4)
+local conn_349 = TextButton_347.MouseButton1Click:Connect(function()
+    local ok_129, err_130 = pcall(function()
+        HumanoidRootPart_277.CFrame = CFrame.new(6662.25, 36.6637, 5047.84)
+    end)
+    local ScreenGui_350 = Instance.new("ScreenGui", CoreGui_5)
+    ScreenGui_350.Name = "NotifyGui"
+    local Frame_351 = Instance.new("Frame", ScreenGui_350)
+    Frame_351.Size = UDim2.new(0, 200, 0, 80)
+    Frame_351.Position = UDim2.new(0.5, -100, 0.1, 0)
+    Frame_351.BackgroundColor3 = Color3.fromRGB(0, 50, 100)
+    Frame_351.BorderSizePixel = 0
+    local UICorner_352 = Instance.new("UICorner", Frame_351)
+    UICorner_352.CornerRadius = UDim.new(0, 6)
+    local TextLabel_353 = Instance.new("TextLabel", Frame_351)
+    TextLabel_353.Size = UDim2.new(1, 0, 0, 20)
+    TextLabel_353.BackgroundTransparency = 1
+    TextLabel_353.Text = "Teleport"
+    TextLabel_353.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_353.Font = Enum.Font.GothamBold
+    TextLabel_353.TextSize = 14
+    local TextLabel_354 = Instance.new("TextLabel", Frame_351)
+    TextLabel_354.Size = UDim2.new(1, 0, 0, 60)
+    TextLabel_354.Position = UDim2.new(0, 0, 0, 20)
+    TextLabel_354.BackgroundTransparency = 1
+    TextLabel_354.Text = "Teleportado para PRF!"
+    TextLabel_354.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_354.Font = Enum.Font.Gotham
+    TextLabel_354.TextSize = 12
+    TextLabel_354.TextWrapped = true
+end)
+local TextButton_355 = Instance.new("TextButton", ScrollingFrame_49)
+TextButton_355.Size = UDim2.new(1, -10, 0, 30)
+TextButton_355.Position = UDim2.new(0, 5, 0, 400)
+TextButton_355.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+TextButton_355.Text = "Mineracao"
+TextButton_355.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextButton_355.Font = Enum.Font.Gotham
+TextButton_355.TextSize = 14
+local UICorner_356 = Instance.new("UICorner", TextButton_355)
+UICorner_356.CornerRadius = UDim.new(0, 4)
+local conn_357 = TextButton_355.MouseButton1Click:Connect(function()
+    local ok_131, err_132 = pcall(function()
+        HumanoidRootPart_277.CFrame = CFrame.new(201.932, 2.76137, 145.505)
+    end)
+    local ScreenGui_358 = Instance.new("ScreenGui", CoreGui_5)
+    ScreenGui_358.Name = "NotifyGui"
+    local Frame_359 = Instance.new("Frame", ScreenGui_358)
+    Frame_359.Size = UDim2.new(0, 200, 0, 80)
+    Frame_359.Position = UDim2.new(0.5, -100, 0.1, 0)
+    Frame_359.BackgroundColor3 = Color3.fromRGB(0, 50, 100)
+    Frame_359.BorderSizePixel = 0
+    local UICorner_360 = Instance.new("UICorner", Frame_359)
+    UICorner_360.CornerRadius = UDim.new(0, 6)
+    local TextLabel_361 = Instance.new("TextLabel", Frame_359)
+    TextLabel_361.Size = UDim2.new(1, 0, 0, 20)
+    TextLabel_361.BackgroundTransparency = 1
+    TextLabel_361.Text = "Teleport"
+    TextLabel_361.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_361.Font = Enum.Font.GothamBold
+    TextLabel_361.TextSize = 14
+    local TextLabel_362 = Instance.new("TextLabel", Frame_359)
+    TextLabel_362.Size = UDim2.new(1, 0, 0, 60)
+    TextLabel_362.Position = UDim2.new(0, 0, 0, 20)
+    TextLabel_362.BackgroundTransparency = 1
+    TextLabel_362.Text = "Teleportado para Mineracao!"
+    TextLabel_362.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_362.Font = Enum.Font.Gotham
+    TextLabel_362.TextSize = 12
+    TextLabel_362.TextWrapped = true
+end)
+local TextButton_363 = Instance.new("TextButton", ScrollingFrame_49)
+TextButton_363.Size = UDim2.new(1, -10, 0, 30)
+TextButton_363.Position = UDim2.new(0, 5, 0, 440)
+TextButton_363.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+TextButton_363.Text = "Mecanica"
+TextButton_363.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextButton_363.Font = Enum.Font.Gotham
+TextButton_363.TextSize = 14
+local UICorner_364 = Instance.new("UICorner", TextButton_363)
+UICorner_364.CornerRadius = UDim.new(0, 4)
+local conn_365 = TextButton_363.MouseButton1Click:Connect(function()
+    local ok_133, err_134 = pcall(function()
+        HumanoidRootPart_277.CFrame = CFrame.new(-180.608, 3.29813, -532.415)
+    end)
+    local ScreenGui_366 = Instance.new("ScreenGui", CoreGui_5)
+    ScreenGui_366.Name = "NotifyGui"
+    local Frame_367 = Instance.new("Frame", ScreenGui_366)
+    Frame_367.Size = UDim2.new(0, 200, 0, 80)
+    Frame_367.Position = UDim2.new(0.5, -100, 0.1, 0)
+    Frame_367.BackgroundColor3 = Color3.fromRGB(0, 50, 100)
+    Frame_367.BorderSizePixel = 0
+    local UICorner_368 = Instance.new("UICorner", Frame_367)
+    UICorner_368.CornerRadius = UDim.new(0, 6)
+    local TextLabel_369 = Instance.new("TextLabel", Frame_367)
+    TextLabel_369.Size = UDim2.new(1, 0, 0, 20)
+    TextLabel_369.BackgroundTransparency = 1
+    TextLabel_369.Text = "Teleport"
+    TextLabel_369.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_369.Font = Enum.Font.GothamBold
+    TextLabel_369.TextSize = 14
+    local TextLabel_370 = Instance.new("TextLabel", Frame_367)
+    TextLabel_370.Size = UDim2.new(1, 0, 0, 60)
+    TextLabel_370.Position = UDim2.new(0, 0, 0, 20)
+    TextLabel_370.BackgroundTransparency = 1
+    TextLabel_370.Text = "Teleportado para Mecanica!"
+    TextLabel_370.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_370.Font = Enum.Font.Gotham
+    TextLabel_370.TextSize = 12
+    TextLabel_370.TextWrapped = true
+end)
+local TextButton_371 = Instance.new("TextButton", ScrollingFrame_49)
+TextButton_371.Size = UDim2.new(1, -10, 0, 30)
+TextButton_371.Position = UDim2.new(0, 5, 0, 480)
+TextButton_371.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+TextButton_371.Text = "Fazenda"
+TextButton_371.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextButton_371.Font = Enum.Font.Gotham
+TextButton_371.TextSize = 14
+local UICorner_372 = Instance.new("UICorner", TextButton_371)
+UICorner_372.CornerRadius = UDim.new(0, 4)
+local conn_373 = TextButton_371.MouseButton1Click:Connect(function()
+    local ok_135, err_136 = pcall(function()
+        HumanoidRootPart_277.CFrame = CFrame.new(817.243, 3.2625, -87.3169)
+    end)
+    local ScreenGui_374 = Instance.new("ScreenGui", CoreGui_5)
+    ScreenGui_374.Name = "NotifyGui"
+    local Frame_375 = Instance.new("Frame", ScreenGui_374)
+    Frame_375.Size = UDim2.new(0, 200, 0, 80)
+    Frame_375.Position = UDim2.new(0.5, -100, 0.1, 0)
+    Frame_375.BackgroundColor3 = Color3.fromRGB(0, 50, 100)
+    Frame_375.BorderSizePixel = 0
+    local UICorner_376 = Instance.new("UICorner", Frame_375)
+    UICorner_376.CornerRadius = UDim.new(0, 6)
+    local TextLabel_377 = Instance.new("TextLabel", Frame_375)
+    TextLabel_377.Size = UDim2.new(1, 0, 0, 20)
+    TextLabel_377.BackgroundTransparency = 1
+    TextLabel_377.Text = "Teleport"
+    TextLabel_377.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_377.Font = Enum.Font.GothamBold
+    TextLabel_377.TextSize = 14
+    local TextLabel_378 = Instance.new("TextLabel", Frame_375)
+    TextLabel_378.Size = UDim2.new(1, 0, 0, 60)
+    TextLabel_378.Position = UDim2.new(0, 0, 0, 20)
+    TextLabel_378.BackgroundTransparency = 1
+    TextLabel_378.Text = "Teleportado para Fazenda!"
+    TextLabel_378.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_378.Font = Enum.Font.Gotham
+    TextLabel_378.TextSize = 12
+    TextLabel_378.TextWrapped = true
+end)
+local TextButton_379 = Instance.new("TextButton", ScrollingFrame_49)
+TextButton_379.Size = UDim2.new(1, -10, 0, 30)
+TextButton_379.Position = UDim2.new(0, 5, 0, 520)
+TextButton_379.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+TextButton_379.Text = "Prefeitura"
+TextButton_379.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextButton_379.Font = Enum.Font.Gotham
+TextButton_379.TextSize = 14
+local UICorner_380 = Instance.new("UICorner", TextButton_379)
+UICorner_380.CornerRadius = UDim.new(0, 4)
+local conn_381 = TextButton_379.MouseButton1Click:Connect(function()
+    local ok_137, err_138 = pcall(function()
+        HumanoidRootPart_277.CFrame = CFrame.new(-284.388, 15.1149, 88.0398)
+    end)
+    local ScreenGui_382 = Instance.new("ScreenGui", CoreGui_5)
+    ScreenGui_382.Name = "NotifyGui"
+    local Frame_383 = Instance.new("Frame", ScreenGui_382)
+    Frame_383.Size = UDim2.new(0, 200, 0, 80)
+    Frame_383.Position = UDim2.new(0.5, -100, 0.1, 0)
+    Frame_383.BackgroundColor3 = Color3.fromRGB(0, 50, 100)
+    Frame_383.BorderSizePixel = 0
+    local UICorner_384 = Instance.new("UICorner", Frame_383)
+    UICorner_384.CornerRadius = UDim.new(0, 6)
+    local TextLabel_385 = Instance.new("TextLabel", Frame_383)
+    TextLabel_385.Size = UDim2.new(1, 0, 0, 20)
+    TextLabel_385.BackgroundTransparency = 1
+    TextLabel_385.Text = "Teleport"
+    TextLabel_385.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_385.Font = Enum.Font.GothamBold
+    TextLabel_385.TextSize = 14
+    local TextLabel_386 = Instance.new("TextLabel", Frame_383)
+    TextLabel_386.Size = UDim2.new(1, 0, 0, 60)
+    TextLabel_386.Position = UDim2.new(0, 0, 0, 20)
+    TextLabel_386.BackgroundTransparency = 1
+    TextLabel_386.Text = "Teleportado para Prefeitura!"
+    TextLabel_386.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_386.Font = Enum.Font.Gotham
+    TextLabel_386.TextSize = 12
+    TextLabel_386.TextWrapped = true
+end)
+local TextButton_387 = Instance.new("TextButton", ScrollingFrame_49)
+TextButton_387.Size = UDim2.new(1, -10, 0, 30)
+TextButton_387.Position = UDim2.new(0, 5, 0, 560)
+TextButton_387.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+TextButton_387.Text = "Banco"
+TextButton_387.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextButton_387.Font = Enum.Font.Gotham
+TextButton_387.TextSize = 14
+local UICorner_388 = Instance.new("UICorner", TextButton_387)
+UICorner_388.CornerRadius = UDim.new(0, 4)
+local conn_389 = TextButton_387.MouseButton1Click:Connect(function()
+    local ok_139, err_140 = pcall(function()
+        HumanoidRootPart_277.CFrame = CFrame.new(-27.2709, 11.5686, 418.201)
+    end)
+    local ScreenGui_390 = Instance.new("ScreenGui", CoreGui_5)
+    ScreenGui_390.Name = "NotifyGui"
+    local Frame_391 = Instance.new("Frame", ScreenGui_390)
+    Frame_391.Size = UDim2.new(0, 200, 0, 80)
+    Frame_391.Position = UDim2.new(0.5, -100, 0.1, 0)
+    Frame_391.BackgroundColor3 = Color3.fromRGB(0, 50, 100)
+    Frame_391.BorderSizePixel = 0
+    local UICorner_392 = Instance.new("UICorner", Frame_391)
+    UICorner_392.CornerRadius = UDim.new(0, 6)
+    local TextLabel_393 = Instance.new("TextLabel", Frame_391)
+    TextLabel_393.Size = UDim2.new(1, 0, 0, 20)
+    TextLabel_393.BackgroundTransparency = 1
+    TextLabel_393.Text = "Teleport"
+    TextLabel_393.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_393.Font = Enum.Font.GothamBold
+    TextLabel_393.TextSize = 14
+    local TextLabel_394 = Instance.new("TextLabel", Frame_391)
+    TextLabel_394.Size = UDim2.new(1, 0, 0, 60)
+    TextLabel_394.Position = UDim2.new(0, 0, 0, 20)
+    TextLabel_394.BackgroundTransparency = 1
+    TextLabel_394.Text = "Teleportado para Banco!"
+    TextLabel_394.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_394.Font = Enum.Font.Gotham
+    TextLabel_394.TextSize = 12
+    TextLabel_394.TextWrapped = true
+end)
+local TextButton_395 = Instance.new("TextButton", ScrollingFrame_49)
+TextButton_395.Size = UDim2.new(1, -10, 0, 30)
+TextButton_395.Position = UDim2.new(0, 5, 0, 600)
+TextButton_395.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+TextButton_395.Text = "Ilegal"
+TextButton_395.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextButton_395.Font = Enum.Font.Gotham
+TextButton_395.TextSize = 14
+local UICorner_396 = Instance.new("UICorner", TextButton_395)
+UICorner_396.CornerRadius = UDim.new(0, 4)
+local conn_397 = TextButton_395.MouseButton1Click:Connect(function()
+    local ok_141, err_142 = pcall(function()
+        HumanoidRootPart_277.CFrame = CFrame.new(12045, 37.3189, 12826.2)
+    end)
+    local ScreenGui_398 = Instance.new("ScreenGui", CoreGui_5)
+    ScreenGui_398.Name = "NotifyGui"
+    local Frame_399 = Instance.new("Frame", ScreenGui_398)
+    Frame_399.Size = UDim2.new(0, 200, 0, 80)
+    Frame_399.Position = UDim2.new(0.5, -100, 0.1, 0)
+    Frame_399.BackgroundColor3 = Color3.fromRGB(0, 50, 100)
+    Frame_399.BorderSizePixel = 0
+    local UICorner_400 = Instance.new("UICorner", Frame_399)
+    UICorner_400.CornerRadius = UDim.new(0, 6)
+    local TextLabel_401 = Instance.new("TextLabel", Frame_399)
+    TextLabel_401.Size = UDim2.new(1, 0, 0, 20)
+    TextLabel_401.BackgroundTransparency = 1
+    TextLabel_401.Text = "Teleport"
+    TextLabel_401.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_401.Font = Enum.Font.GothamBold
+    TextLabel_401.TextSize = 14
+    local TextLabel_402 = Instance.new("TextLabel", Frame_399)
+    TextLabel_402.Size = UDim2.new(1, 0, 0, 60)
+    TextLabel_402.Position = UDim2.new(0, 0, 0, 20)
+    TextLabel_402.BackgroundTransparency = 1
+    TextLabel_402.Text = "Teleportado para Ilegal!"
+    TextLabel_402.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_402.Font = Enum.Font.Gotham
+    TextLabel_402.TextSize = 12
+    TextLabel_402.TextWrapped = true
+end)
+local TextButton_403 = Instance.new("TextButton", ScrollingFrame_49)
+TextButton_403.Size = UDim2.new(1, -10, 0, 30)
+TextButton_403.Position = UDim2.new(0, 5, 0, 640)
+TextButton_403.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+TextButton_403.Text = "Predio 1"
+TextButton_403.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextButton_403.Font = Enum.Font.Gotham
+TextButton_403.TextSize = 14
+local UICorner_404 = Instance.new("UICorner", TextButton_403)
+UICorner_404.CornerRadius = UDim.new(0, 4)
+local conn_405 = TextButton_403.MouseButton1Click:Connect(function()
+    local ok_143, err_144 = pcall(function()
+        HumanoidRootPart_277.CFrame = CFrame.new(-1595.23, 204.074, 555.895)
+    end)
+    local ScreenGui_406 = Instance.new("ScreenGui", CoreGui_5)
+    ScreenGui_406.Name = "NotifyGui"
+    local Frame_407 = Instance.new("Frame", ScreenGui_406)
+    Frame_407.Size = UDim2.new(0, 200, 0, 80)
+    Frame_407.Position = UDim2.new(0.5, -100, 0.1, 0)
+    Frame_407.BackgroundColor3 = Color3.fromRGB(0, 50, 100)
+    Frame_407.BorderSizePixel = 0
+    local UICorner_408 = Instance.new("UICorner", Frame_407)
+    UICorner_408.CornerRadius = UDim.new(0, 6)
+    local TextLabel_409 = Instance.new("TextLabel", Frame_407)
+    TextLabel_409.Size = UDim2.new(1, 0, 0, 20)
+    TextLabel_409.BackgroundTransparency = 1
+    TextLabel_409.Text = "Teleport"
+    TextLabel_409.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_409.Font = Enum.Font.GothamBold
+    TextLabel_409.TextSize = 14
+    local TextLabel_410 = Instance.new("TextLabel", Frame_407)
+    TextLabel_410.Size = UDim2.new(1, 0, 0, 60)
+    TextLabel_410.Position = UDim2.new(0, 0, 0, 20)
+    TextLabel_410.BackgroundTransparency = 1
+    TextLabel_410.Text = "Teleportado para Predio 1!"
+    TextLabel_410.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_410.Font = Enum.Font.Gotham
+    TextLabel_410.TextSize = 12
+    TextLabel_410.TextWrapped = true
+end)
+local TextButton_411 = Instance.new("TextButton", ScrollingFrame_49)
+TextButton_411.Size = UDim2.new(1, -10, 0, 30)
+TextButton_411.Position = UDim2.new(0, 5, 0, 680)
+TextButton_411.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+TextButton_411.Text = "Devs Mini City"
+TextButton_411.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextButton_411.Font = Enum.Font.Gotham
+TextButton_411.TextSize = 14
+local UICorner_412 = Instance.new("UICorner", TextButton_411)
+UICorner_412.CornerRadius = UDim.new(0, 4)
+local conn_413 = TextButton_411.MouseButton1Click:Connect(function()
+    local ok_145, err_146 = pcall(function()
+        HumanoidRootPart_277.CFrame = CFrame.new(2555.44, 303.168, -1004.14)
+    end)
+    local ScreenGui_414 = Instance.new("ScreenGui", CoreGui_5)
+    ScreenGui_414.Name = "NotifyGui"
+    local Frame_415 = Instance.new("Frame", ScreenGui_414)
+    Frame_415.Size = UDim2.new(0, 200, 0, 80)
+    Frame_415.Position = UDim2.new(0.5, -100, 0.1, 0)
+    Frame_415.BackgroundColor3 = Color3.fromRGB(0, 50, 100)
+    Frame_415.BorderSizePixel = 0
+    local UICorner_416 = Instance.new("UICorner", Frame_415)
+    UICorner_416.CornerRadius = UDim.new(0, 6)
+    local TextLabel_417 = Instance.new("TextLabel", Frame_415)
+    TextLabel_417.Size = UDim2.new(1, 0, 0, 20)
+    TextLabel_417.BackgroundTransparency = 1
+    TextLabel_417.Text = "Teleport"
+    TextLabel_417.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_417.Font = Enum.Font.GothamBold
+    TextLabel_417.TextSize = 14
+    local TextLabel_418 = Instance.new("TextLabel", Frame_415)
+    TextLabel_418.Size = UDim2.new(1, 0, 0, 60)
+    TextLabel_418.Position = UDim2.new(0, 0, 0, 20)
+    TextLabel_418.BackgroundTransparency = 1
+    TextLabel_418.Text = "Teleportado para Devs Mini City!"
+    TextLabel_418.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_418.Font = Enum.Font.Gotham
+    TextLabel_418.TextSize = 12
+    TextLabel_418.TextWrapped = true
+end)
+ScrollingFrame_49.CanvasSize = UDim2.new(0, 0, 0, 720)
+local TextButton_419 = Instance.new("TextButton", ScrollingFrame_54)
+TextButton_419.Size = UDim2.new(0.85, -10, 0, 30)
+TextButton_419.Position = UDim2.new(0, 5, 0, 0)
+TextButton_419.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+TextButton_419.Text = "Injetar Farms NECESSARIO"
+TextButton_419.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextButton_419.Font = Enum.Font.Gotham
+TextButton_419.TextSize = 14
+local UICorner_420 = Instance.new("UICorner", TextButton_419)
+UICorner_420.CornerRadius = UDim.new(0, 4)
+local TextButton_421 = Instance.new("TextButton", ScrollingFrame_54)
+TextButton_421.Size = UDim2.new(0.15, -5, 0, 30)
+TextButton_421.Position = UDim2.new(0.85, 0, 0, 0)
+TextButton_421.BackgroundColor3 = Color3.fromRGB(0, 100, 200)
+TextButton_421.Text = ""
+local UICorner_422 = Instance.new("UICorner", TextButton_421)
+UICorner_422.CornerRadius = UDim.new(0, 4)
+local conn_423 = TextButton_421.MouseButton1Click:Connect(function()
+    TextButton_421.BackgroundColor3 = Color3.fromRGB(0, 120, 255)
+    for _, desc in pairs(workspace:GetDescendants()) do
+        local Descendant_424 = workspace:FindFirstChild("Descendant")
+        Descendant_424.HoldDuration = 0
+        local Descendant_425 = workspace:FindFirstChild("Descendant")
+        Descendant_425.HoldDuration = 0
+        local Descendant_426 = workspace:FindFirstChild("Descendant")
+        Descendant_426.HoldDuration = 0
+        local Descendant_427 = workspace:FindFirstChild("Descendant")
+        Descendant_427.HoldDuration = 0
+        local Descendant_428 = workspace:FindFirstChild("Descendant")
+        Descendant_428.HoldDuration = 0
+        local Descendant_429 = workspace:FindFirstChild("Descendant")
+        Descendant_429.HoldDuration = 0
+        local Descendant_430 = workspace:FindFirstChild("Descendant")
+        Descendant_430.HoldDuration = 0
+        local Descendant_431 = workspace:FindFirstChild("Descendant")
+        Descendant_431.HoldDuration = 0
+        local Descendant_432 = workspace:FindFirstChild("Descendant")
+        Descendant_432.HoldDuration = 0
+        local Descendant_433 = workspace:FindFirstChild("Descendant")
+        Descendant_433.HoldDuration = 0
+        local Descendant_434 = workspace:FindFirstChild("Descendant")
+        Descendant_434.HoldDuration = 0
+        local Descendant_435 = workspace:FindFirstChild("Descendant")
+        Descendant_435.HoldDuration = 0
+        local Descendant_436 = workspace:FindFirstChild("Descendant")
+        Descendant_436.HoldDuration = 0
+        local Descendant_437 = workspace:FindFirstChild("Descendant")
+        Descendant_437.HoldDuration = 0
+        local Descendant_438 = workspace:FindFirstChild("Descendant")
+        Descendant_438.HoldDuration = 0
+        local Descendant_439 = workspace:FindFirstChild("Descendant")
+        Descendant_439.HoldDuration = 0
+        local Descendant_440 = workspace:FindFirstChild("Descendant")
+        Descendant_440.HoldDuration = 0
+        local Descendant_441 = workspace:FindFirstChild("Descendant")
+        Descendant_441.HoldDuration = 0
+        local Descendant_442 = workspace:FindFirstChild("Descendant")
+        Descendant_442.HoldDuration = 0
+        local Descendant_443 = workspace:FindFirstChild("Descendant")
+        Descendant_443.HoldDuration = 0
+        local Descendant_444 = workspace:FindFirstChild("Descendant")
+        Descendant_444.HoldDuration = 0
+        local Descendant_445 = workspace:FindFirstChild("Descendant")
+        Descendant_445.HoldDuration = 0
+        local Descendant_446 = workspace:FindFirstChild("Descendant")
+        Descendant_446.HoldDuration = 0
+        local Descendant_447 = workspace:FindFirstChild("Descendant")
+        Descendant_447.HoldDuration = 0
+        local Descendant_448 = workspace:FindFirstChild("Descendant")
+        Descendant_448.HoldDuration = 0
+        local Descendant_449 = workspace:FindFirstChild("Descendant")
+        Descendant_449.HoldDuration = 0
+        local Descendant_450 = workspace:FindFirstChild("Descendant")
+        Descendant_450.HoldDuration = 0
+        local Descendant_451 = workspace:FindFirstChild("Descendant")
+        Descendant_451.HoldDuration = 0
+        local Descendant_452 = workspace:FindFirstChild("Descendant")
+        Descendant_452.HoldDuration = 0
+        local Descendant_453 = workspace:FindFirstChild("Descendant")
+        Descendant_453.HoldDuration = 0
+        local Descendant_454 = workspace:FindFirstChild("Descendant")
+        Descendant_454.HoldDuration = 0
+        local Descendant_455 = workspace:FindFirstChild("Descendant")
+        Descendant_455.HoldDuration = 0
+        local Descendant_456 = workspace:FindFirstChild("Descendant")
+        Descendant_456.HoldDuration = 0
+        local Descendant_457 = workspace:FindFirstChild("Descendant")
+        Descendant_457.HoldDuration = 0
+        local Descendant_458 = workspace:FindFirstChild("Descendant")
+        Descendant_458.HoldDuration = 0
+        local Descendant_459 = workspace:FindFirstChild("Descendant")
+        Descendant_459.HoldDuration = 0
+        local Descendant_460 = workspace:FindFirstChild("Descendant")
+        Descendant_460.HoldDuration = 0
+        local Descendant_461 = workspace:FindFirstChild("Descendant")
+        Descendant_461.HoldDuration = 0
+        local Descendant_462 = workspace:FindFirstChild("Descendant")
+        Descendant_462.HoldDuration = 0
+        local Descendant_463 = workspace:FindFirstChild("Descendant")
+        Descendant_463.HoldDuration = 0
+        local Descendant_464 = workspace:FindFirstChild("Descendant")
+        Descendant_464.HoldDuration = 0
+        local Descendant_465 = workspace:FindFirstChild("Descendant")
+        Descendant_465.HoldDuration = 0
+        local Descendant_466 = workspace:FindFirstChild("Descendant")
+        Descendant_466.HoldDuration = 0
+        local Descendant_467 = workspace:FindFirstChild("Descendant")
+        Descendant_467.HoldDuration = 0
+        local Descendant_468 = workspace:FindFirstChild("Descendant")
+        Descendant_468.HoldDuration = 0
+        local Descendant_469 = workspace:FindFirstChild("Descendant")
+        Descendant_469.HoldDuration = 0
+        local Descendant_470 = workspace:FindFirstChild("Descendant")
+        Descendant_470.HoldDuration = 0
+        local Descendant_471 = workspace:FindFirstChild("Descendant")
+        Descendant_471.HoldDuration = 0
+        local Descendant_472 = workspace:FindFirstChild("Descendant")
+        Descendant_472.HoldDuration = 0
+        local Descendant_473 = workspace:FindFirstChild("Descendant")
+        Descendant_473.HoldDuration = 0
+        local Descendant_474 = workspace:FindFirstChild("Descendant")
+        Descendant_474.HoldDuration = 0
+        local Descendant_475 = workspace:FindFirstChild("Descendant")
+        Descendant_475.HoldDuration = 0
+        local Descendant_476 = workspace:FindFirstChild("Descendant")
+        Descendant_476.HoldDuration = 0
+        local Descendant_477 = workspace:FindFirstChild("Descendant")
+        Descendant_477.HoldDuration = 0
+        local Descendant_478 = workspace:FindFirstChild("Descendant")
+        Descendant_478.HoldDuration = 0
+        local Descendant_479 = workspace:FindFirstChild("Descendant")
+        Descendant_479.HoldDuration = 0
+        local Descendant_480 = workspace:FindFirstChild("Descendant")
+        Descendant_480.HoldDuration = 0
+        local Descendant_481 = workspace:FindFirstChild("Descendant")
+        Descendant_481.HoldDuration = 0
+        local Descendant_482 = workspace:FindFirstChild("Descendant")
+        Descendant_482.HoldDuration = 0
+        local Descendant_483 = workspace:FindFirstChild("Descendant")
+        Descendant_483.HoldDuration = 0
+        local Descendant_484 = workspace:FindFirstChild("Descendant")
+        Descendant_484.HoldDuration = 0
+        local Descendant_485 = workspace:FindFirstChild("Descendant")
+        Descendant_485.HoldDuration = 0
+        local Descendant_486 = workspace:FindFirstChild("Descendant")
+        Descendant_486.HoldDuration = 0
+        local Descendant_487 = workspace:FindFirstChild("Descendant")
+        Descendant_487.HoldDuration = 0
+        local Descendant_488 = workspace:FindFirstChild("Descendant")
+        Descendant_488.HoldDuration = 0
+        local Descendant_489 = workspace:FindFirstChild("Descendant")
+        Descendant_489.HoldDuration = 0
+        local Descendant_490 = workspace:FindFirstChild("Descendant")
+        Descendant_490.HoldDuration = 0
+        local Descendant_491 = workspace:FindFirstChild("Descendant")
+        Descendant_491.HoldDuration = 0
+        local Descendant_492 = workspace:FindFirstChild("Descendant")
+        Descendant_492.HoldDuration = 0
+        local Descendant_493 = workspace:FindFirstChild("Descendant")
+        Descendant_493.HoldDuration = 0
+        local Descendant_494 = workspace:FindFirstChild("Descendant")
+        Descendant_494.HoldDuration = 0
+        local Descendant_495 = workspace:FindFirstChild("Descendant")
+        Descendant_495.HoldDuration = 0
+        local Descendant_496 = workspace:FindFirstChild("Descendant")
+        Descendant_496.HoldDuration = 0
+        local Descendant_497 = workspace:FindFirstChild("Descendant")
+        Descendant_497.HoldDuration = 0
+        local Descendant_498 = workspace:FindFirstChild("Descendant")
+        Descendant_498.HoldDuration = 0
+        local Descendant_499 = workspace:FindFirstChild("Descendant")
+        Descendant_499.HoldDuration = 0
+        local Descendant_500 = workspace:FindFirstChild("Descendant")
+        Descendant_500.HoldDuration = 0
+        local Descendant_501 = workspace:FindFirstChild("Descendant")
+        Descendant_501.HoldDuration = 0
+        local Descendant_502 = workspace:FindFirstChild("Descendant")
+        Descendant_502.HoldDuration = 0
+        local Descendant_503 = workspace:FindFirstChild("Descendant")
+        Descendant_503.HoldDuration = 0
+        local Descendant_504 = workspace:FindFirstChild("Descendant")
+        Descendant_504.HoldDuration = 0
+        local Descendant_505 = workspace:FindFirstChild("Descendant")
+        Descendant_505.HoldDuration = 0
+        local Descendant_506 = workspace:FindFirstChild("Descendant")
+        Descendant_506.HoldDuration = 0
+        local Descendant_507 = workspace:FindFirstChild("Descendant")
+        Descendant_507.HoldDuration = 0
+        local Descendant_508 = workspace:FindFirstChild("Descendant")
+        Descendant_508.HoldDuration = 0
+        local Descendant_509 = workspace:FindFirstChild("Descendant")
+        Descendant_509.HoldDuration = 0
+        local Descendant_510 = workspace:FindFirstChild("Descendant")
+        Descendant_510.HoldDuration = 0
+        local Descendant_511 = workspace:FindFirstChild("Descendant")
+        Descendant_511.HoldDuration = 0
+        local Descendant_512 = workspace:FindFirstChild("Descendant")
+        Descendant_512.HoldDuration = 0
+        local Descendant_513 = workspace:FindFirstChild("Descendant")
+        Descendant_513.HoldDuration = 0
+        local Descendant_514 = workspace:FindFirstChild("Descendant")
+        Descendant_514.HoldDuration = 0
+        local Descendant_515 = workspace:FindFirstChild("Descendant")
+        Descendant_515.HoldDuration = 0
+        local Descendant_516 = workspace:FindFirstChild("Descendant")
+        Descendant_516.HoldDuration = 0
+        local Descendant_517 = workspace:FindFirstChild("Descendant")
+        Descendant_517.HoldDuration = 0
+        local Descendant_518 = workspace:FindFirstChild("Descendant")
+        Descendant_518.HoldDuration = 0
+        local Descendant_519 = workspace:FindFirstChild("Descendant")
+        Descendant_519.HoldDuration = 0
+        local Descendant_520 = workspace:FindFirstChild("Descendant")
+        Descendant_520.HoldDuration = 0
+        local Descendant_521 = workspace:FindFirstChild("Descendant")
+        Descendant_521.HoldDuration = 0
+        local Descendant_522 = workspace:FindFirstChild("Descendant")
+        Descendant_522.HoldDuration = 0
+        local Descendant_523 = workspace:FindFirstChild("Descendant")
+        Descendant_523.HoldDuration = 0
+        local Descendant_524 = workspace:FindFirstChild("Descendant")
+        Descendant_524.HoldDuration = 0
+        local Descendant_525 = workspace:FindFirstChild("Descendant")
+        Descendant_525.HoldDuration = 0
+        local Descendant_526 = workspace:FindFirstChild("Descendant")
+        Descendant_526.HoldDuration = 0
+        local Descendant_527 = workspace:FindFirstChild("Descendant")
+        Descendant_527.HoldDuration = 0
+        local Descendant_528 = workspace:FindFirstChild("Descendant")
+        Descendant_528.HoldDuration = 0
+        local Descendant_529 = workspace:FindFirstChild("Descendant")
+        Descendant_529.HoldDuration = 0
+        local Descendant_530 = workspace:FindFirstChild("Descendant")
+        Descendant_530.HoldDuration = 0
+        local Descendant_531 = workspace:FindFirstChild("Descendant")
+        Descendant_531.HoldDuration = 0
+        local Descendant_532 = workspace:FindFirstChild("Descendant")
+        Descendant_532.HoldDuration = 0
+        local Descendant_533 = workspace:FindFirstChild("Descendant")
+        Descendant_533.HoldDuration = 0
+        local Descendant_534 = workspace:FindFirstChild("Descendant")
+        Descendant_534.HoldDuration = 0
+        local Descendant_535 = workspace:FindFirstChild("Descendant")
+        Descendant_535.HoldDuration = 0
+        local Descendant_536 = workspace:FindFirstChild("Descendant")
+        Descendant_536.HoldDuration = 0
+        local Descendant_537 = workspace:FindFirstChild("Descendant")
+        Descendant_537.HoldDuration = 0
+        local Descendant_538 = workspace:FindFirstChild("Descendant")
+        Descendant_538.HoldDuration = 0
+        local Descendant_539 = workspace:FindFirstChild("Descendant")
+        Descendant_539.HoldDuration = 0
+        local Descendant_540 = workspace:FindFirstChild("Descendant")
+        Descendant_540.HoldDuration = 0
+        local Descendant_541 = workspace:FindFirstChild("Descendant")
+        Descendant_541.HoldDuration = 0
+        local Descendant_542 = workspace:FindFirstChild("Descendant")
+        Descendant_542.HoldDuration = 0
+        local Descendant_543 = workspace:FindFirstChild("Descendant")
+        Descendant_543.HoldDuration = 0
+        local Descendant_544 = workspace:FindFirstChild("Descendant")
+        Descendant_544.HoldDuration = 0
+        local Descendant_545 = workspace:FindFirstChild("Descendant")
+        Descendant_545.HoldDuration = 0
+        local Descendant_546 = workspace:FindFirstChild("Descendant")
+        Descendant_546.HoldDuration = 0
+        local Descendant_547 = workspace:FindFirstChild("Descendant")
+        Descendant_547.HoldDuration = 0
+        local Descendant_548 = workspace:FindFirstChild("Descendant")
+        Descendant_548.HoldDuration = 0
+        local Descendant_549 = workspace:FindFirstChild("Descendant")
+        Descendant_549.HoldDuration = 0
+        local Descendant_550 = workspace:FindFirstChild("Descendant")
+        Descendant_550.HoldDuration = 0
+        local Descendant_551 = workspace:FindFirstChild("Descendant")
+        Descendant_551.HoldDuration = 0
+        local Descendant_552 = workspace:FindFirstChild("Descendant")
+        Descendant_552.HoldDuration = 0
+        local Descendant_553 = workspace:FindFirstChild("Descendant")
+        Descendant_553.HoldDuration = 0
+        local Descendant_554 = workspace:FindFirstChild("Descendant")
+        Descendant_554.HoldDuration = 0
+        local Descendant_555 = workspace:FindFirstChild("Descendant")
+        Descendant_555.HoldDuration = 0
+        local Descendant_556 = workspace:FindFirstChild("Descendant")
+        Descendant_556.HoldDuration = 0
+        local Descendant_557 = workspace:FindFirstChild("Descendant")
+        Descendant_557.HoldDuration = 0
+        local Descendant_558 = workspace:FindFirstChild("Descendant")
+        Descendant_558.HoldDuration = 0
+        local Descendant_559 = workspace:FindFirstChild("Descendant")
+        Descendant_559.HoldDuration = 0
+        local Descendant_560 = workspace:FindFirstChild("Descendant")
+        Descendant_560.HoldDuration = 0
+        local Descendant_561 = workspace:FindFirstChild("Descendant")
+        Descendant_561.HoldDuration = 0
+        local Descendant_562 = workspace:FindFirstChild("Descendant")
+        Descendant_562.HoldDuration = 0
+        local Descendant_563 = workspace:FindFirstChild("Descendant")
+        Descendant_563.HoldDuration = 0
+        local Descendant_564 = workspace:FindFirstChild("Descendant")
+        Descendant_564.HoldDuration = 0
+        local Descendant_565 = workspace:FindFirstChild("Descendant")
+        Descendant_565.HoldDuration = 0
+        local Descendant_566 = workspace:FindFirstChild("Descendant")
+        Descendant_566.HoldDuration = 0
+        local Descendant_567 = workspace:FindFirstChild("Descendant")
+        Descendant_567.HoldDuration = 0
+        local Descendant_568 = workspace:FindFirstChild("Descendant")
+        Descendant_568.HoldDuration = 0
+        local Descendant_569 = workspace:FindFirstChild("Descendant")
+        Descendant_569.HoldDuration = 0
+        local Descendant_570 = workspace:FindFirstChild("Descendant")
+        Descendant_570.HoldDuration = 0
+        local Descendant_571 = workspace:FindFirstChild("Descendant")
+        Descendant_571.HoldDuration = 0
+        local Descendant_572 = workspace:FindFirstChild("Descendant")
+        Descendant_572.HoldDuration = 0
+        local Descendant_573 = workspace:FindFirstChild("Descendant")
+        Descendant_573.HoldDuration = 0
+        local Descendant_574 = workspace:FindFirstChild("Descendant")
+        Descendant_574.HoldDuration = 0
+        local Descendant_575 = workspace:FindFirstChild("Descendant")
+        Descendant_575.HoldDuration = 0
+        local Descendant_576 = workspace:FindFirstChild("Descendant")
+        Descendant_576.HoldDuration = 0
+        local Descendant_577 = workspace:FindFirstChild("Descendant")
+        Descendant_577.HoldDuration = 0
+        local Descendant_578 = workspace:FindFirstChild("Descendant")
+        Descendant_578.HoldDuration = 0
+        local Descendant_579 = workspace:FindFirstChild("Descendant")
+        Descendant_579.HoldDuration = 0
+        local Descendant_580 = workspace:FindFirstChild("Descendant")
+        Descendant_580.HoldDuration = 0
+        local Descendant_581 = workspace:FindFirstChild("Descendant")
+        Descendant_581.HoldDuration = 0
+        local Descendant_582 = workspace:FindFirstChild("Descendant")
+        Descendant_582.HoldDuration = 0
+        local Descendant_583 = workspace:FindFirstChild("Descendant")
+        Descendant_583.HoldDuration = 0
+        local Descendant_584 = workspace:FindFirstChild("Descendant")
+        Descendant_584.HoldDuration = 0
+        local Descendant_585 = workspace:FindFirstChild("Descendant")
+        Descendant_585.HoldDuration = 0
+        local Descendant_586 = workspace:FindFirstChild("Descendant")
+        Descendant_586.HoldDuration = 0
+        local Descendant_587 = workspace:FindFirstChild("Descendant")
+        Descendant_587.HoldDuration = 0
+        local Descendant_588 = workspace:FindFirstChild("Descendant")
+        Descendant_588.HoldDuration = 0
+        local Descendant_589 = workspace:FindFirstChild("Descendant")
+        Descendant_589.HoldDuration = 0
+        local Descendant_590 = workspace:FindFirstChild("Descendant")
+        Descendant_590.HoldDuration = 0
+        local Descendant_591 = workspace:FindFirstChild("Descendant")
+        Descendant_591.HoldDuration = 0
+        local Descendant_592 = workspace:FindFirstChild("Descendant")
+        Descendant_592.HoldDuration = 0
+        local Descendant_593 = workspace:FindFirstChild("Descendant")
+        Descendant_593.HoldDuration = 0
+        local Descendant_594 = workspace:FindFirstChild("Descendant")
+        Descendant_594.HoldDuration = 0
+        local Descendant_595 = workspace:FindFirstChild("Descendant")
+        Descendant_595.HoldDuration = 0
+        local Descendant_596 = workspace:FindFirstChild("Descendant")
+        Descendant_596.HoldDuration = 0
+        local Descendant_597 = workspace:FindFirstChild("Descendant")
+        Descendant_597.HoldDuration = 0
+        local Descendant_598 = workspace:FindFirstChild("Descendant")
+        Descendant_598.HoldDuration = 0
+        local Descendant_599 = workspace:FindFirstChild("Descendant")
+        Descendant_599.HoldDuration = 0
+        local Descendant_600 = workspace:FindFirstChild("Descendant")
+        Descendant_600.HoldDuration = 0
+        local Descendant_601 = workspace:FindFirstChild("Descendant")
+        Descendant_601.HoldDuration = 0
+        local Descendant_602 = workspace:FindFirstChild("Descendant")
+        Descendant_602.HoldDuration = 0
+        local Descendant_603 = workspace:FindFirstChild("Descendant")
+        Descendant_603.HoldDuration = 0
+        local Descendant_604 = workspace:FindFirstChild("Descendant")
+        Descendant_604.HoldDuration = 0
+        local Descendant_605 = workspace:FindFirstChild("Descendant")
+        Descendant_605.HoldDuration = 0
+        local Descendant_606 = workspace:FindFirstChild("Descendant")
+        Descendant_606.HoldDuration = 0
+        local Descendant_607 = workspace:FindFirstChild("Descendant")
+        Descendant_607.HoldDuration = 0
+        local Descendant_608 = workspace:FindFirstChild("Descendant")
+        Descendant_608.HoldDuration = 0
+        local Descendant_609 = workspace:FindFirstChild("Descendant")
+        Descendant_609.HoldDuration = 0
+        local Descendant_610 = workspace:FindFirstChild("Descendant")
+        Descendant_610.HoldDuration = 0
+        local Descendant_611 = workspace:FindFirstChild("Descendant")
+        Descendant_611.HoldDuration = 0
+        local Descendant_612 = workspace:FindFirstChild("Descendant")
+        Descendant_612.HoldDuration = 0
+        local Descendant_613 = workspace:FindFirstChild("Descendant")
+        Descendant_613.HoldDuration = 0
+        local Descendant_614 = workspace:FindFirstChild("Descendant")
+        Descendant_614.HoldDuration = 0
+        local Descendant_615 = workspace:FindFirstChild("Descendant")
+        Descendant_615.HoldDuration = 0
+        local Descendant_616 = workspace:FindFirstChild("Descendant")
+        Descendant_616.HoldDuration = 0
+        local Descendant_617 = workspace:FindFirstChild("Descendant")
+        Descendant_617.HoldDuration = 0
+        local Descendant_618 = workspace:FindFirstChild("Descendant")
+        Descendant_618.HoldDuration = 0
+        local Descendant_619 = workspace:FindFirstChild("Descendant")
+        Descendant_619.HoldDuration = 0
+        local Descendant_620 = workspace:FindFirstChild("Descendant")
+        Descendant_620.HoldDuration = 0
+        local Descendant_621 = workspace:FindFirstChild("Descendant")
+        Descendant_621.HoldDuration = 0
+        local Descendant_622 = workspace:FindFirstChild("Descendant")
+        Descendant_622.HoldDuration = 0
+        local Descendant_623 = workspace:FindFirstChild("Descendant")
+        Descendant_623.HoldDuration = 0
+        local Descendant_624 = workspace:FindFirstChild("Descendant")
+        Descendant_624.HoldDuration = 0
+        local Descendant_625 = workspace:FindFirstChild("Descendant")
+        Descendant_625.HoldDuration = 0
+        local Descendant_626 = workspace:FindFirstChild("Descendant")
+        Descendant_626.HoldDuration = 0
+        local Descendant_627 = workspace:FindFirstChild("Descendant")
+        Descendant_627.HoldDuration = 0
+        local Descendant_628 = workspace:FindFirstChild("Descendant")
+        Descendant_628.HoldDuration = 0
+        local Descendant_629 = workspace:FindFirstChild("Descendant")
+        Descendant_629.HoldDuration = 0
+        local Descendant_630 = workspace:FindFirstChild("Descendant")
+        Descendant_630.HoldDuration = 0
+        local Descendant_631 = workspace:FindFirstChild("Descendant")
+        Descendant_631.HoldDuration = 0
+        local Descendant_632 = workspace:FindFirstChild("Descendant")
+        Descendant_632.HoldDuration = 0
+        local Descendant_633 = workspace:FindFirstChild("Descendant")
+        Descendant_633.HoldDuration = 0
+        local Descendant_634 = workspace:FindFirstChild("Descendant")
+        Descendant_634.HoldDuration = 0
+        local Descendant_635 = workspace:FindFirstChild("Descendant")
+        Descendant_635.HoldDuration = 0
+        local Descendant_636 = workspace:FindFirstChild("Descendant")
+        Descendant_636.HoldDuration = 0
+        local Descendant_637 = workspace:FindFirstChild("Descendant")
+        Descendant_637.HoldDuration = 0
+        local Descendant_638 = workspace:FindFirstChild("Descendant")
+        Descendant_638.HoldDuration = 0
+        local Descendant_639 = workspace:FindFirstChild("Descendant")
+        Descendant_639.HoldDuration = 0
+        local Descendant_640 = workspace:FindFirstChild("Descendant")
+        Descendant_640.HoldDuration = 0
+        local Descendant_641 = workspace:FindFirstChild("Descendant")
+        Descendant_641.HoldDuration = 0
+        local Descendant_642 = workspace:FindFirstChild("Descendant")
+        Descendant_642.HoldDuration = 0
+        local Descendant_643 = workspace:FindFirstChild("Descendant")
+        Descendant_643.HoldDuration = 0
+        local Descendant_644 = workspace:FindFirstChild("Descendant")
+        Descendant_644.HoldDuration = 0
+        local Descendant_645 = workspace:FindFirstChild("Descendant")
+        Descendant_645.HoldDuration = 0
+        local Descendant_646 = workspace:FindFirstChild("Descendant")
+        Descendant_646.HoldDuration = 0
+        local Descendant_647 = workspace:FindFirstChild("Descendant")
+        Descendant_647.HoldDuration = 0
+        local Descendant_648 = workspace:FindFirstChild("Descendant")
+        Descendant_648.HoldDuration = 0
+        local Descendant_649 = workspace:FindFirstChild("Descendant")
+        Descendant_649.HoldDuration = 0
+        local Descendant_650 = workspace:FindFirstChild("Descendant")
+        Descendant_650.HoldDuration = 0
+        local Descendant_651 = workspace:FindFirstChild("Descendant")
+        Descendant_651.HoldDuration = 0
+        local Descendant_652 = workspace:FindFirstChild("Descendant")
+        Descendant_652.HoldDuration = 0
+        local Descendant_653 = workspace:FindFirstChild("Descendant")
+        Descendant_653.HoldDuration = 0
+        local Descendant_654 = workspace:FindFirstChild("Descendant")
+        Descendant_654.HoldDuration = 0
+        local Descendant_655 = workspace:FindFirstChild("Descendant")
+        Descendant_655.HoldDuration = 0
+        local Descendant_656 = workspace:FindFirstChild("Descendant")
+        Descendant_656.HoldDuration = 0
+        local Descendant_657 = workspace:FindFirstChild("Descendant")
+        Descendant_657.HoldDuration = 0
+        local Descendant_658 = workspace:FindFirstChild("Descendant")
+        Descendant_658.HoldDuration = 0
+        local Descendant_659 = workspace:FindFirstChild("Descendant")
+        Descendant_659.HoldDuration = 0
+        local Descendant_660 = workspace:FindFirstChild("Descendant")
+        Descendant_660.HoldDuration = 0
+        local Descendant_661 = workspace:FindFirstChild("Descendant")
+        Descendant_661.HoldDuration = 0
+        local Descendant_662 = workspace:FindFirstChild("Descendant")
+        Descendant_662.HoldDuration = 0
+        local Descendant_663 = workspace:FindFirstChild("Descendant")
+        Descendant_663.HoldDuration = 0
+        local Descendant_664 = workspace:FindFirstChild("Descendant")
+        Descendant_664.HoldDuration = 0
+        local Descendant_665 = workspace:FindFirstChild("Descendant")
+        Descendant_665.HoldDuration = 0
+        local Descendant_666 = workspace:FindFirstChild("Descendant")
+        Descendant_666.HoldDuration = 0
+        local Descendant_667 = workspace:FindFirstChild("Descendant")
+        Descendant_667.HoldDuration = 0
+        local Descendant_668 = workspace:FindFirstChild("Descendant")
+        Descendant_668.HoldDuration = 0
+        local Descendant_669 = workspace:FindFirstChild("Descendant")
+        Descendant_669.HoldDuration = 0
+        local Descendant_670 = workspace:FindFirstChild("Descendant")
+        Descendant_670.HoldDuration = 0
+        local Descendant_671 = workspace:FindFirstChild("Descendant")
+        Descendant_671.HoldDuration = 0
+        local Descendant_672 = workspace:FindFirstChild("Descendant")
+        Descendant_672.HoldDuration = 0
+        local Descendant_673 = workspace:FindFirstChild("Descendant")
+        Descendant_673.HoldDuration = 0
+        local Descendant_674 = workspace:FindFirstChild("Descendant")
+        Descendant_674.HoldDuration = 0
+        local Descendant_675 = workspace:FindFirstChild("Descendant")
+        Descendant_675.HoldDuration = 0
+        local Descendant_676 = workspace:FindFirstChild("Descendant")
+        Descendant_676.HoldDuration = 0
+        local Descendant_677 = workspace:FindFirstChild("Descendant")
+        Descendant_677.HoldDuration = 0
+        local Descendant_678 = workspace:FindFirstChild("Descendant")
+        Descendant_678.HoldDuration = 0
+        local Descendant_679 = workspace:FindFirstChild("Descendant")
+        Descendant_679.HoldDuration = 0
+        local Descendant_680 = workspace:FindFirstChild("Descendant")
+        Descendant_680.HoldDuration = 0
+        local Descendant_681 = workspace:FindFirstChild("Descendant")
+        Descendant_681.HoldDuration = 0
+        local Descendant_682 = workspace:FindFirstChild("Descendant")
+        Descendant_682.HoldDuration = 0
+        local Descendant_683 = workspace:FindFirstChild("Descendant")
+        Descendant_683.HoldDuration = 0
+        local Descendant_684 = workspace:FindFirstChild("Descendant")
+        Descendant_684.HoldDuration = 0
+        local Descendant_685 = workspace:FindFirstChild("Descendant")
+        Descendant_685.HoldDuration = 0
+        local Descendant_686 = workspace:FindFirstChild("Descendant")
+        Descendant_686.HoldDuration = 0
+        local Descendant_687 = workspace:FindFirstChild("Descendant")
+        Descendant_687.HoldDuration = 0
+        local Descendant_688 = workspace:FindFirstChild("Descendant")
+        Descendant_688.HoldDuration = 0
+        local Descendant_689 = workspace:FindFirstChild("Descendant")
+        Descendant_689.HoldDuration = 0
+        local Descendant_690 = workspace:FindFirstChild("Descendant")
+        Descendant_690.HoldDuration = 0
+        local Descendant_691 = workspace:FindFirstChild("Descendant")
+        Descendant_691.HoldDuration = 0
+        local Descendant_692 = workspace:FindFirstChild("Descendant")
+        Descendant_692.HoldDuration = 0
+        local Descendant_693 = workspace:FindFirstChild("Descendant")
+        Descendant_693.HoldDuration = 0
+        local Descendant_694 = workspace:FindFirstChild("Descendant")
+        Descendant_694.HoldDuration = 0
+        local Descendant_695 = workspace:FindFirstChild("Descendant")
+        Descendant_695.HoldDuration = 0
+        local Descendant_696 = workspace:FindFirstChild("Descendant")
+        Descendant_696.HoldDuration = 0
+        local Descendant_697 = workspace:FindFirstChild("Descendant")
+        Descendant_697.HoldDuration = 0
+        local Descendant_698 = workspace:FindFirstChild("Descendant")
+        Descendant_698.HoldDuration = 0
+        local Descendant_699 = workspace:FindFirstChild("Descendant")
+        Descendant_699.HoldDuration = 0
+        local Descendant_700 = workspace:FindFirstChild("Descendant")
+        Descendant_700.HoldDuration = 0
+        local Descendant_701 = workspace:FindFirstChild("Descendant")
+        Descendant_701.HoldDuration = 0
+        local Descendant_702 = workspace:FindFirstChild("Descendant")
+        Descendant_702.HoldDuration = 0
+        local Descendant_703 = workspace:FindFirstChild("Descendant")
+        Descendant_703.HoldDuration = 0
+        local Descendant_704 = workspace:FindFirstChild("Descendant")
+        Descendant_704.HoldDuration = 0
+        local Descendant_705 = workspace:FindFirstChild("Descendant")
+        Descendant_705.HoldDuration = 0
+        local Descendant_706 = workspace:FindFirstChild("Descendant")
+        Descendant_706.HoldDuration = 0
+        local Descendant_707 = workspace:FindFirstChild("Descendant")
+        Descendant_707.HoldDuration = 0
+        local Descendant_708 = workspace:FindFirstChild("Descendant")
+        Descendant_708.HoldDuration = 0
+        local Descendant_709 = workspace:FindFirstChild("Descendant")
+        Descendant_709.HoldDuration = 0
+        local Descendant_710 = workspace:FindFirstChild("Descendant")
+        Descendant_710.HoldDuration = 0
+        local Descendant_711 = workspace:FindFirstChild("Descendant")
+        Descendant_711.HoldDuration = 0
+        local Descendant_712 = workspace:FindFirstChild("Descendant")
+        Descendant_712.HoldDuration = 0
+        local Descendant_713 = workspace:FindFirstChild("Descendant")
+        Descendant_713.HoldDuration = 0
+        local Descendant_714 = workspace:FindFirstChild("Descendant")
+        Descendant_714.HoldDuration = 0
+        local Descendant_715 = workspace:FindFirstChild("Descendant")
+        Descendant_715.HoldDuration = 0
+        local Descendant_716 = workspace:FindFirstChild("Descendant")
+        Descendant_716.HoldDuration = 0
+        local Descendant_717 = workspace:FindFirstChild("Descendant")
+        Descendant_717.HoldDuration = 0
+        local Descendant_718 = workspace:FindFirstChild("Descendant")
+        Descendant_718.HoldDuration = 0
+        local Descendant_719 = workspace:FindFirstChild("Descendant")
+        Descendant_719.HoldDuration = 0
+        local Descendant_720 = workspace:FindFirstChild("Descendant")
+        Descendant_720.HoldDuration = 0
+        local Descendant_721 = workspace:FindFirstChild("Descendant")
+        Descendant_721.HoldDuration = 0
+        local Descendant_722 = workspace:FindFirstChild("Descendant")
+        Descendant_722.HoldDuration = 0
+        local Descendant_723 = workspace:FindFirstChild("Descendant")
+        Descendant_723.HoldDuration = 0
+        local Descendant_724 = workspace:FindFirstChild("Descendant")
+        Descendant_724.HoldDuration = 0
+        local Descendant_725 = workspace:FindFirstChild("Descendant")
+        Descendant_725.HoldDuration = 0
+        local Descendant_726 = workspace:FindFirstChild("Descendant")
+        Descendant_726.HoldDuration = 0
+        local Descendant_727 = workspace:FindFirstChild("Descendant")
+        Descendant_727.HoldDuration = 0
+        local Descendant_728 = workspace:FindFirstChild("Descendant")
+        Descendant_728.HoldDuration = 0
+        local Descendant_729 = workspace:FindFirstChild("Descendant")
+        Descendant_729.HoldDuration = 0
+        local Descendant_730 = workspace:FindFirstChild("Descendant")
+        Descendant_730.HoldDuration = 0
+        local Descendant_731 = workspace:FindFirstChild("Descendant")
+        Descendant_731.HoldDuration = 0
+        local Descendant_732 = workspace:FindFirstChild("Descendant")
+        Descendant_732.HoldDuration = 0
+        local Descendant_733 = workspace:FindFirstChild("Descendant")
+        Descendant_733.HoldDuration = 0
+        local Descendant_734 = workspace:FindFirstChild("Descendant")
+        Descendant_734.HoldDuration = 0
+        local Descendant_735 = workspace:FindFirstChild("Descendant")
+        Descendant_735.HoldDuration = 0
+        local Descendant_736 = workspace:FindFirstChild("Descendant")
+        Descendant_736.HoldDuration = 0
+        local Descendant_737 = workspace:FindFirstChild("Descendant")
+        Descendant_737.HoldDuration = 0
+        local Descendant_738 = workspace:FindFirstChild("Descendant")
+        Descendant_738.HoldDuration = 0
+        local Descendant_739 = workspace:FindFirstChild("Descendant")
+        Descendant_739.HoldDuration = 0
+        local Descendant_740 = workspace:FindFirstChild("Descendant")
+        Descendant_740.HoldDuration = 0
+        local Descendant_741 = workspace:FindFirstChild("Descendant")
+        Descendant_741.HoldDuration = 0
+        local Descendant_742 = workspace:FindFirstChild("Descendant")
+        Descendant_742.HoldDuration = 0
+        local Descendant_743 = workspace:FindFirstChild("Descendant")
+        Descendant_743.HoldDuration = 0
+        local Descendant_744 = workspace:FindFirstChild("Descendant")
+        Descendant_744.HoldDuration = 0
+        local Descendant_745 = workspace:FindFirstChild("Descendant")
+        Descendant_745.HoldDuration = 0
+        local Descendant_746 = workspace:FindFirstChild("Descendant")
+        Descendant_746.HoldDuration = 0
+        local Descendant_747 = workspace:FindFirstChild("Descendant")
+        Descendant_747.HoldDuration = 0
+        local Descendant_748 = workspace:FindFirstChild("Descendant")
+        Descendant_748.HoldDuration = 0
+        local Descendant_749 = workspace:FindFirstChild("Descendant")
+        Descendant_749.HoldDuration = 0
+        local Descendant_750 = workspace:FindFirstChild("Descendant")
+        Descendant_750.HoldDuration = 0
+        local Descendant_751 = workspace:FindFirstChild("Descendant")
+        Descendant_751.HoldDuration = 0
+        local Descendant_752 = workspace:FindFirstChild("Descendant")
+        Descendant_752.HoldDuration = 0
+        local Descendant_753 = workspace:FindFirstChild("Descendant")
+        Descendant_753.HoldDuration = 0
+        local Descendant_754 = workspace:FindFirstChild("Descendant")
+        Descendant_754.HoldDuration = 0
+        local Descendant_755 = workspace:FindFirstChild("Descendant")
+        Descendant_755.HoldDuration = 0
+        local Descendant_756 = workspace:FindFirstChild("Descendant")
+        Descendant_756.HoldDuration = 0
+        local Descendant_757 = workspace:FindFirstChild("Descendant")
+        Descendant_757.HoldDuration = 0
+        local Descendant_758 = workspace:FindFirstChild("Descendant")
+        Descendant_758.HoldDuration = 0
+        local Descendant_759 = workspace:FindFirstChild("Descendant")
+        Descendant_759.HoldDuration = 0
+        local Descendant_760 = workspace:FindFirstChild("Descendant")
+        Descendant_760.HoldDuration = 0
+        local Descendant_761 = workspace:FindFirstChild("Descendant")
+        Descendant_761.HoldDuration = 0
+        local Descendant_762 = workspace:FindFirstChild("Descendant")
+        Descendant_762.HoldDuration = 0
+        local Descendant_763 = workspace:FindFirstChild("Descendant")
+        Descendant_763.HoldDuration = 0
+        local Descendant_764 = workspace:FindFirstChild("Descendant")
+        Descendant_764.HoldDuration = 0
+        local Descendant_765 = workspace:FindFirstChild("Descendant")
+        Descendant_765.HoldDuration = 0
+        local Descendant_766 = workspace:FindFirstChild("Descendant")
+        Descendant_766.HoldDuration = 0
+        local Descendant_767 = workspace:FindFirstChild("Descendant")
+        Descendant_767.HoldDuration = 0
+        local Descendant_768 = workspace:FindFirstChild("Descendant")
+        Descendant_768.HoldDuration = 0
+        local Descendant_769 = workspace:FindFirstChild("Descendant")
+        Descendant_769.HoldDuration = 0
+        local Descendant_770 = workspace:FindFirstChild("Descendant")
+        Descendant_770.HoldDuration = 0
+        local Descendant_771 = workspace:FindFirstChild("Descendant")
+        Descendant_771.HoldDuration = 0
+        local Descendant_772 = workspace:FindFirstChild("Descendant")
+        Descendant_772.HoldDuration = 0
+        local Descendant_773 = workspace:FindFirstChild("Descendant")
+        Descendant_773.HoldDuration = 0
+        local Descendant_774 = workspace:FindFirstChild("Descendant")
+        Descendant_774.HoldDuration = 0
+        local Descendant_775 = workspace:FindFirstChild("Descendant")
+        Descendant_775.HoldDuration = 0
+        local Descendant_776 = workspace:FindFirstChild("Descendant")
+        Descendant_776.HoldDuration = 0
+        local Descendant_777 = workspace:FindFirstChild("Descendant")
+        Descendant_777.HoldDuration = 0
+        local Descendant_778 = workspace:FindFirstChild("Descendant")
+        Descendant_778.HoldDuration = 0
+        local Descendant_779 = workspace:FindFirstChild("Descendant")
+        Descendant_779.HoldDuration = 0
+        local Descendant_780 = workspace:FindFirstChild("Descendant")
+        Descendant_780.HoldDuration = 0
+        local Descendant_781 = workspace:FindFirstChild("Descendant")
+        Descendant_781.HoldDuration = 0
+        local Descendant_782 = workspace:FindFirstChild("Descendant")
+        Descendant_782.HoldDuration = 0
+        local Descendant_783 = workspace:FindFirstChild("Descendant")
+        Descendant_783.HoldDuration = 0
+        local Descendant_784 = workspace:FindFirstChild("Descendant")
+        Descendant_784.HoldDuration = 0
+        local Descendant_785 = workspace:FindFirstChild("Descendant")
+        Descendant_785.HoldDuration = 0
+        local Descendant_786 = workspace:FindFirstChild("Descendant")
+        Descendant_786.HoldDuration = 0
+        local Descendant_787 = workspace:FindFirstChild("Descendant")
+        Descendant_787.HoldDuration = 0
+        local Descendant_788 = workspace:FindFirstChild("Descendant")
+        Descendant_788.HoldDuration = 0
+        local Descendant_789 = workspace:FindFirstChild("Descendant")
+        Descendant_789.HoldDuration = 0
+        local Descendant_790 = workspace:FindFirstChild("Descendant")
+        Descendant_790.HoldDuration = 0
+        local Descendant_791 = workspace:FindFirstChild("Descendant")
+        Descendant_791.HoldDuration = 0
+        local Descendant_792 = workspace:FindFirstChild("Descendant")
+        Descendant_792.HoldDuration = 0
+        local Descendant_793 = workspace:FindFirstChild("Descendant")
+        Descendant_793.HoldDuration = 0
+        local Descendant_794 = workspace:FindFirstChild("Descendant")
+        Descendant_794.HoldDuration = 0
+        local Descendant_795 = workspace:FindFirstChild("Descendant")
+        Descendant_795.HoldDuration = 0
+        local Descendant_796 = workspace:FindFirstChild("Descendant")
+        Descendant_796.HoldDuration = 0
+        local Descendant_797 = workspace:FindFirstChild("Descendant")
+        Descendant_797.HoldDuration = 0
+        local Descendant_798 = workspace:FindFirstChild("Descendant")
+        Descendant_798.HoldDuration = 0
+        local Descendant_799 = workspace:FindFirstChild("Descendant")
+        Descendant_799.HoldDuration = 0
+        local Descendant_800 = workspace:FindFirstChild("Descendant")
+        Descendant_800.HoldDuration = 0
+        local Descendant_801 = workspace:FindFirstChild("Descendant")
+        Descendant_801.HoldDuration = 0
+        local Descendant_802 = workspace:FindFirstChild("Descendant")
+        Descendant_802.HoldDuration = 0
+        local Descendant_803 = workspace:FindFirstChild("Descendant")
+        Descendant_803.HoldDuration = 0
+        local Descendant_804 = workspace:FindFirstChild("Descendant")
+        Descendant_804.HoldDuration = 0
+        local Descendant_805 = workspace:FindFirstChild("Descendant")
+        Descendant_805.HoldDuration = 0
+        local Descendant_806 = workspace:FindFirstChild("Descendant")
+        Descendant_806.HoldDuration = 0
+        local Descendant_807 = workspace:FindFirstChild("Descendant")
+        Descendant_807.HoldDuration = 0
+        local Descendant_808 = workspace:FindFirstChild("Descendant")
+        Descendant_808.HoldDuration = 0
+        local Descendant_809 = workspace:FindFirstChild("Descendant")
+        Descendant_809.HoldDuration = 0
+        local Descendant_810 = workspace:FindFirstChild("Descendant")
+        Descendant_810.HoldDuration = 0
+        local Descendant_811 = workspace:FindFirstChild("Descendant")
+        Descendant_811.HoldDuration = 0
+        local Descendant_812 = workspace:FindFirstChild("Descendant")
+        Descendant_812.HoldDuration = 0
+        local Descendant_813 = workspace:FindFirstChild("Descendant")
+        Descendant_813.HoldDuration = 0
+        local Descendant_814 = workspace:FindFirstChild("Descendant")
+        Descendant_814.HoldDuration = 0
+        local Descendant_815 = workspace:FindFirstChild("Descendant")
+        Descendant_815.HoldDuration = 0
+        local Descendant_816 = workspace:FindFirstChild("Descendant")
+        Descendant_816.HoldDuration = 0
+        local Descendant_817 = workspace:FindFirstChild("Descendant")
+        Descendant_817.HoldDuration = 0
+        local Descendant_818 = workspace:FindFirstChild("Descendant")
+        Descendant_818.HoldDuration = 0
+        local Descendant_819 = workspace:FindFirstChild("Descendant")
+        Descendant_819.HoldDuration = 0
+        local Descendant_820 = workspace:FindFirstChild("Descendant")
+        Descendant_820.HoldDuration = 0
+        local Descendant_821 = workspace:FindFirstChild("Descendant")
+        Descendant_821.HoldDuration = 0
+        local Descendant_822 = workspace:FindFirstChild("Descendant")
+        Descendant_822.HoldDuration = 0
+        local Descendant_823 = workspace:FindFirstChild("Descendant")
+        Descendant_823.HoldDuration = 0
+        local Descendant_824 = workspace:FindFirstChild("Descendant")
+        Descendant_824.HoldDuration = 0
+        local Descendant_825 = workspace:FindFirstChild("Descendant")
+        Descendant_825.HoldDuration = 0
+        local Descendant_826 = workspace:FindFirstChild("Descendant")
+        Descendant_826.HoldDuration = 0
+        local Descendant_827 = workspace:FindFirstChild("Descendant")
+        Descendant_827.HoldDuration = 0
+        local Descendant_828 = workspace:FindFirstChild("Descendant")
+        Descendant_828.HoldDuration = 0
+        local Descendant_829 = workspace:FindFirstChild("Descendant")
+        Descendant_829.HoldDuration = 0
+        local Descendant_830 = workspace:FindFirstChild("Descendant")
+        Descendant_830.HoldDuration = 0
+        local Descendant_831 = workspace:FindFirstChild("Descendant")
+        Descendant_831.HoldDuration = 0
+        local Descendant_832 = workspace:FindFirstChild("Descendant")
+        Descendant_832.HoldDuration = 0
+        local Descendant_833 = workspace:FindFirstChild("Descendant")
+        Descendant_833.HoldDuration = 0
+        local Descendant_834 = workspace:FindFirstChild("Descendant")
+        Descendant_834.HoldDuration = 0
+        local Descendant_835 = workspace:FindFirstChild("Descendant")
+        Descendant_835.HoldDuration = 0
+        local Descendant_836 = workspace:FindFirstChild("Descendant")
+        Descendant_836.HoldDuration = 0
+        local Descendant_837 = workspace:FindFirstChild("Descendant")
+        Descendant_837.HoldDuration = 0
+        local Descendant_838 = workspace:FindFirstChild("Descendant")
+        Descendant_838.HoldDuration = 0
+        local Descendant_839 = workspace:FindFirstChild("Descendant")
+        Descendant_839.HoldDuration = 0
+        local Descendant_840 = workspace:FindFirstChild("Descendant")
+        Descendant_840.HoldDuration = 0
+        local Descendant_841 = workspace:FindFirstChild("Descendant")
+        Descendant_841.HoldDuration = 0
+        local Descendant_842 = workspace:FindFirstChild("Descendant")
+        Descendant_842.HoldDuration = 0
+        local Descendant_843 = workspace:FindFirstChild("Descendant")
+        Descendant_843.HoldDuration = 0
+        local Descendant_844 = workspace:FindFirstChild("Descendant")
+        Descendant_844.HoldDuration = 0
+        local Descendant_845 = workspace:FindFirstChild("Descendant")
+        Descendant_845.HoldDuration = 0
+        local Descendant_846 = workspace:FindFirstChild("Descendant")
+        Descendant_846.HoldDuration = 0
+        local Descendant_847 = workspace:FindFirstChild("Descendant")
+        Descendant_847.HoldDuration = 0
+        local Descendant_848 = workspace:FindFirstChild("Descendant")
+        Descendant_848.HoldDuration = 0
+        local Descendant_849 = workspace:FindFirstChild("Descendant")
+        Descendant_849.HoldDuration = 0
+        local Descendant_850 = workspace:FindFirstChild("Descendant")
+        Descendant_850.HoldDuration = 0
+        local Descendant_851 = workspace:FindFirstChild("Descendant")
+        Descendant_851.HoldDuration = 0
+        local Descendant_852 = workspace:FindFirstChild("Descendant")
+        Descendant_852.HoldDuration = 0
+        local Descendant_853 = workspace:FindFirstChild("Descendant")
+        Descendant_853.HoldDuration = 0
+        local Descendant_854 = workspace:FindFirstChild("Descendant")
+        Descendant_854.HoldDuration = 0
+        local Descendant_855 = workspace:FindFirstChild("Descendant")
+        Descendant_855.HoldDuration = 0
+        local Descendant_856 = workspace:FindFirstChild("Descendant")
+        Descendant_856.HoldDuration = 0
+        local Descendant_857 = workspace:FindFirstChild("Descendant")
+        Descendant_857.HoldDuration = 0
+        local Descendant_858 = workspace:FindFirstChild("Descendant")
+        Descendant_858.HoldDuration = 0
+        local Descendant_859 = workspace:FindFirstChild("Descendant")
+        Descendant_859.HoldDuration = 0
+        local Descendant_860 = workspace:FindFirstChild("Descendant")
+        Descendant_860.HoldDuration = 0
+        local Descendant_861 = workspace:FindFirstChild("Descendant")
+        Descendant_861.HoldDuration = 0
+        local Descendant_862 = workspace:FindFirstChild("Descendant")
+        Descendant_862.HoldDuration = 0
+        local Descendant_863 = workspace:FindFirstChild("Descendant")
+        Descendant_863.HoldDuration = 0
+        local Descendant_864 = workspace:FindFirstChild("Descendant")
+        Descendant_864.HoldDuration = 0
+        local Descendant_865 = workspace:FindFirstChild("Descendant")
+        Descendant_865.HoldDuration = 0
+        local Descendant_866 = workspace:FindFirstChild("Descendant")
+        Descendant_866.HoldDuration = 0
+        local Descendant_867 = workspace:FindFirstChild("Descendant")
+        Descendant_867.HoldDuration = 0
+        local Descendant_868 = workspace:FindFirstChild("Descendant")
+        Descendant_868.HoldDuration = 0
+        local Descendant_869 = workspace:FindFirstChild("Descendant")
+        Descendant_869.HoldDuration = 0
+        local Descendant_870 = workspace:FindFirstChild("Descendant")
+        Descendant_870.HoldDuration = 0
+        local Descendant_871 = workspace:FindFirstChild("Descendant")
+        Descendant_871.HoldDuration = 0
+        local Descendant_872 = workspace:FindFirstChild("Descendant")
+        Descendant_872.HoldDuration = 0
+        local Descendant_873 = workspace:FindFirstChild("Descendant")
+        Descendant_873.HoldDuration = 0
+        local Descendant_874 = workspace:FindFirstChild("Descendant")
+        Descendant_874.HoldDuration = 0
+        local Descendant_875 = workspace:FindFirstChild("Descendant")
+        Descendant_875.HoldDuration = 0
+        local Descendant_876 = workspace:FindFirstChild("Descendant")
+        Descendant_876.HoldDuration = 0
+        local Descendant_877 = workspace:FindFirstChild("Descendant")
+        Descendant_877.HoldDuration = 0
+        local Descendant_878 = workspace:FindFirstChild("Descendant")
+        Descendant_878.HoldDuration = 0
+        local Descendant_879 = workspace:FindFirstChild("Descendant")
+        Descendant_879.HoldDuration = 0
+        local Descendant_880 = workspace:FindFirstChild("Descendant")
+        Descendant_880.HoldDuration = 0
+        local Descendant_881 = workspace:FindFirstChild("Descendant")
+        Descendant_881.HoldDuration = 0
+        local Descendant_882 = workspace:FindFirstChild("Descendant")
+        Descendant_882.HoldDuration = 0
+        local Descendant_883 = workspace:FindFirstChild("Descendant")
+        Descendant_883.HoldDuration = 0
+        local Descendant_884 = workspace:FindFirstChild("Descendant")
+        Descendant_884.HoldDuration = 0
+        local Descendant_885 = workspace:FindFirstChild("Descendant")
+        Descendant_885.HoldDuration = 0
+        local Descendant_886 = workspace:FindFirstChild("Descendant")
+        Descendant_886.HoldDuration = 0
+        local Descendant_887 = workspace:FindFirstChild("Descendant")
+        Descendant_887.HoldDuration = 0
+        local Descendant_888 = workspace:FindFirstChild("Descendant")
+        Descendant_888.HoldDuration = 0
+        local Descendant_889 = workspace:FindFirstChild("Descendant")
+        Descendant_889.HoldDuration = 0
+        local Descendant_890 = workspace:FindFirstChild("Descendant")
+        Descendant_890.HoldDuration = 0
+        local Descendant_891 = workspace:FindFirstChild("Descendant")
+        Descendant_891.HoldDuration = 0
+        local Descendant_892 = workspace:FindFirstChild("Descendant")
+        Descendant_892.HoldDuration = 0
+        local Descendant_893 = workspace:FindFirstChild("Descendant")
+        Descendant_893.HoldDuration = 0
+        local Descendant_894 = workspace:FindFirstChild("Descendant")
+        Descendant_894.HoldDuration = 0
+        local Descendant_895 = workspace:FindFirstChild("Descendant")
+        Descendant_895.HoldDuration = 0
+        local Descendant_896 = workspace:FindFirstChild("Descendant")
+        Descendant_896.HoldDuration = 0
+        local Descendant_897 = workspace:FindFirstChild("Descendant")
+        Descendant_897.HoldDuration = 0
+        local Descendant_898 = workspace:FindFirstChild("Descendant")
+        Descendant_898.HoldDuration = 0
+        local Descendant_899 = workspace:FindFirstChild("Descendant")
+        Descendant_899.HoldDuration = 0
+        local Descendant_900 = workspace:FindFirstChild("Descendant")
+        Descendant_900.HoldDuration = 0
+        local Descendant_901 = workspace:FindFirstChild("Descendant")
+        Descendant_901.HoldDuration = 0
+        local Descendant_902 = workspace:FindFirstChild("Descendant")
+        Descendant_902.HoldDuration = 0
+        local Descendant_903 = workspace:FindFirstChild("Descendant")
+        Descendant_903.HoldDuration = 0
+        local Descendant_904 = workspace:FindFirstChild("Descendant")
+        Descendant_904.HoldDuration = 0
+        local Descendant_905 = workspace:FindFirstChild("Descendant")
+        Descendant_905.HoldDuration = 0
+        local Descendant_906 = workspace:FindFirstChild("Descendant")
+        Descendant_906.HoldDuration = 0
+        local Descendant_907 = workspace:FindFirstChild("Descendant")
+        Descendant_907.HoldDuration = 0
+        local Descendant_908 = workspace:FindFirstChild("Descendant")
+        Descendant_908.HoldDuration = 0
+        local Descendant_909 = workspace:FindFirstChild("Descendant")
+        Descendant_909.HoldDuration = 0
+        local Descendant_910 = workspace:FindFirstChild("Descendant")
+        Descendant_910.HoldDuration = 0
+        local Descendant_911 = workspace:FindFirstChild("Descendant")
+        Descendant_911.HoldDuration = 0
+        local Descendant_912 = workspace:FindFirstChild("Descendant")
+        Descendant_912.HoldDuration = 0
+        local Descendant_913 = workspace:FindFirstChild("Descendant")
+        Descendant_913.HoldDuration = 0
+        local Descendant_914 = workspace:FindFirstChild("Descendant")
+        Descendant_914.HoldDuration = 0
+        local Descendant_915 = workspace:FindFirstChild("Descendant")
+        Descendant_915.HoldDuration = 0
+        local Descendant_916 = workspace:FindFirstChild("Descendant")
+        Descendant_916.HoldDuration = 0
+        local Descendant_917 = workspace:FindFirstChild("Descendant")
+        Descendant_917.HoldDuration = 0
+        local Descendant_918 = workspace:FindFirstChild("Descendant")
+        Descendant_918.HoldDuration = 0
+        local Descendant_919 = workspace:FindFirstChild("Descendant")
+        Descendant_919.HoldDuration = 0
+        local Descendant_920 = workspace:FindFirstChild("Descendant")
+        Descendant_920.HoldDuration = 0
+        local Descendant_921 = workspace:FindFirstChild("Descendant")
+        Descendant_921.HoldDuration = 0
+        local Descendant_922 = workspace:FindFirstChild("Descendant")
+        Descendant_922.HoldDuration = 0
+        local Descendant_923 = workspace:FindFirstChild("Descendant")
+        Descendant_923.HoldDuration = 0
+        local Descendant_924 = workspace:FindFirstChild("Descendant")
+        Descendant_924.HoldDuration = 0
+        local Descendant_925 = workspace:FindFirstChild("Descendant")
+        Descendant_925.HoldDuration = 0
+        local Descendant_926 = workspace:FindFirstChild("Descendant")
+        Descendant_926.HoldDuration = 0
+        local Descendant_927 = workspace:FindFirstChild("Descendant")
+        Descendant_927.HoldDuration = 0
+        local Descendant_928 = workspace:FindFirstChild("Descendant")
+        Descendant_928.HoldDuration = 0
+    end
+    local conn_929 = workspace.DescendantAdded:Connect(function(desc)
+        local Instance_930 = workspace:FindFirstChild("Instance")
+    end)
+    local ScreenGui_931 = Instance.new("ScreenGui", CoreGui_5)
+    ScreenGui_931.Name = "NotifyGui"
+    local Frame_932 = Instance.new("Frame", ScreenGui_931)
+    Frame_932.Size = UDim2.new(0, 200, 0, 80)
+    Frame_932.Position = UDim2.new(0.5, -100, 0.1, 0)
+    Frame_932.BackgroundColor3 = Color3.fromRGB(0, 50, 100)
+    Frame_932.BorderSizePixel = 0
+    local UICorner_933 = Instance.new("UICorner", Frame_932)
+    UICorner_933.CornerRadius = UDim.new(0, 6)
+    local TextLabel_934 = Instance.new("TextLabel", Frame_932)
+    TextLabel_934.Size = UDim2.new(1, 0, 0, 20)
+    TextLabel_934.BackgroundTransparency = 1
+    TextLabel_934.Text = "Injetar Farms"
+    TextLabel_934.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_934.Font = Enum.Font.GothamBold
+    TextLabel_934.TextSize = 14
+    local TextLabel_935 = Instance.new("TextLabel", Frame_932)
+    TextLabel_935.Size = UDim2.new(1, 0, 0, 60)
+    TextLabel_935.Position = UDim2.new(0, 0, 0, 20)
+    TextLabel_935.BackgroundTransparency = 1
+    TextLabel_935.Text = "Farms injetados!"
+    TextLabel_935.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_935.Font = Enum.Font.Gotham
+    TextLabel_935.TextSize = 12
+    TextLabel_935.TextWrapped = true
+end)
+local TextButton_936 = Instance.new("TextButton", ScrollingFrame_54)
+TextButton_936.Size = UDim2.new(0.85, -10, 0, 30)
+TextButton_936.Position = UDim2.new(0, 5, 0, 40)
+TextButton_936.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+TextButton_936.Text = "Auto-Colect Gari"
+TextButton_936.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextButton_936.Font = Enum.Font.Gotham
+TextButton_936.TextSize = 14
+local UICorner_937 = Instance.new("UICorner", TextButton_936)
+UICorner_937.CornerRadius = UDim.new(0, 4)
+local TextButton_938 = Instance.new("TextButton", ScrollingFrame_54)
+TextButton_938.Size = UDim2.new(0.15, -5, 0, 30)
+TextButton_938.Position = UDim2.new(0.85, 0, 0, 40)
+TextButton_938.BackgroundColor3 = Color3.fromRGB(0, 100, 200)
+TextButton_938.Text = ""
+local UICorner_939 = Instance.new("UICorner", TextButton_938)
+UICorner_939.CornerRadius = UDim.new(0, 4)
+local conn_940 = TextButton_938.MouseButton1Click:Connect(function()
+    TextButton_938.BackgroundColor3 = Color3.fromRGB(0, 120, 255)
+    local ok_147, err_148 = pcall(function()
+        HumanoidRootPart_277.CFrame = CFrame.new(-518.673, 3.1675, -1.16962)
+        local RemoteNovos_941 = ReplicatedStorage_4:WaitForChild("RemoteNovos")
+        local bixobrabo_942 = RemoteNovos_941:WaitForChild("bixobrabo")
+        bixobrabo_942:FireServer("/trabalhar gari")
+        for _, desc in pairs(workspace:GetDescendants()) do
+        end
+    end)
+    task.wait(0.3)
+    local ScreenGui_943 = Instance.new("ScreenGui", CoreGui_5)
+    ScreenGui_943.Name = "NotifyGui"
+    local Frame_944 = Instance.new("Frame", ScreenGui_943)
+    Frame_944.Size = UDim2.new(0, 200, 0, 80)
+    Frame_944.Position = UDim2.new(0.5, -100, 0.1, 0)
+    Frame_944.BackgroundColor3 = Color3.fromRGB(0, 50, 100)
+    Frame_944.BorderSizePixel = 0
+    local UICorner_945 = Instance.new("UICorner", Frame_944)
+    UICorner_945.CornerRadius = UDim.new(0, 6)
+    local TextLabel_946 = Instance.new("TextLabel", Frame_944)
+    TextLabel_946.Size = UDim2.new(1, 0, 0, 20)
+    TextLabel_946.BackgroundTransparency = 1
+    TextLabel_946.Text = "Auto-Colect Gari"
+    TextLabel_946.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_946.Font = Enum.Font.GothamBold
+    TextLabel_946.TextSize = 14
+    local TextLabel_947 = Instance.new("TextLabel", Frame_944)
+    TextLabel_947.Size = UDim2.new(1, 0, 0, 60)
+    TextLabel_947.Position = UDim2.new(0, 0, 0, 20)
+    TextLabel_947.BackgroundTransparency = 1
+    TextLabel_947.Text = "Ativado!"
+    TextLabel_947.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_947.Font = Enum.Font.Gotham
+    TextLabel_947.TextSize = 12
+    TextLabel_947.TextWrapped = true
+end)
+local TextButton_948 = Instance.new("TextButton", ScrollingFrame_54)
+TextButton_948.Size = UDim2.new(0.85, -10, 0, 30)
+TextButton_948.Position = UDim2.new(0, 5, 0, 80)
+TextButton_948.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+TextButton_948.Text = "Auto-Colect Minerador"
+TextButton_948.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextButton_948.Font = Enum.Font.Gotham
+TextButton_948.TextSize = 14
+local UICorner_949 = Instance.new("UICorner", TextButton_948)
+UICorner_949.CornerRadius = UDim.new(0, 4)
+local TextButton_950 = Instance.new("TextButton", ScrollingFrame_54)
+TextButton_950.Size = UDim2.new(0.15, -5, 0, 30)
+TextButton_950.Position = UDim2.new(0.85, 0, 0, 80)
+TextButton_950.BackgroundColor3 = Color3.fromRGB(0, 100, 200)
+TextButton_950.Text = ""
+local UICorner_951 = Instance.new("UICorner", TextButton_950)
+UICorner_951.CornerRadius = UDim.new(0, 4)
+local conn_952 = TextButton_950.MouseButton1Click:Connect(function()
+    TextButton_950.BackgroundColor3 = Color3.fromRGB(0, 120, 255)
+    local ok_149, err_150 = pcall(function()
+        HumanoidRootPart_277.CFrame = CFrame.new(201.932, 2.76137, 145.505)
+        bixobrabo_942:FireServer("/trabalhar mineracao")
+        for _, desc in pairs(workspace:GetDescendants()) do
+        end
+    end)
+    task.wait(0.3)
+    local ScreenGui_953 = Instance.new("ScreenGui", CoreGui_5)
+    ScreenGui_953.Name = "NotifyGui"
+    local Frame_954 = Instance.new("Frame", ScreenGui_953)
+    Frame_954.Size = UDim2.new(0, 200, 0, 80)
+    Frame_954.Position = UDim2.new(0.5, -100, 0.1, 0)
+    Frame_954.BackgroundColor3 = Color3.fromRGB(0, 50, 100)
+    Frame_954.BorderSizePixel = 0
+    local UICorner_955 = Instance.new("UICorner", Frame_954)
+    UICorner_955.CornerRadius = UDim.new(0, 6)
+    local TextLabel_956 = Instance.new("TextLabel", Frame_954)
+    TextLabel_956.Size = UDim2.new(1, 0, 0, 20)
+    TextLabel_956.BackgroundTransparency = 1
+    TextLabel_956.Text = "Auto-Colect Minerador"
+    TextLabel_956.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_956.Font = Enum.Font.GothamBold
+    TextLabel_956.TextSize = 14
+    local TextLabel_957 = Instance.new("TextLabel", Frame_954)
+    TextLabel_957.Size = UDim2.new(1, 0, 0, 60)
+    TextLabel_957.Position = UDim2.new(0, 0, 0, 20)
+    TextLabel_957.BackgroundTransparency = 1
+    TextLabel_957.Text = "Ativado!"
+    TextLabel_957.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_957.Font = Enum.Font.Gotham
+    TextLabel_957.TextSize = 12
+    TextLabel_957.TextWrapped = true
+end)
+local TextButton_958 = Instance.new("TextButton", ScrollingFrame_54)
+TextButton_958.Size = UDim2.new(0.85, -10, 0, 30)
+TextButton_958.Position = UDim2.new(0, 5, 0, 120)
+TextButton_958.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+TextButton_958.Text = "Auto Farm Fazenda"
+TextButton_958.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextButton_958.Font = Enum.Font.Gotham
+TextButton_958.TextSize = 14
+local UICorner_959 = Instance.new("UICorner", TextButton_958)
+UICorner_959.CornerRadius = UDim.new(0, 4)
+local TextButton_960 = Instance.new("TextButton", ScrollingFrame_54)
+TextButton_960.Size = UDim2.new(0.15, -5, 0, 30)
+TextButton_960.Position = UDim2.new(0.85, 0, 0, 120)
+TextButton_960.BackgroundColor3 = Color3.fromRGB(0, 100, 200)
+TextButton_960.Text = ""
+local UICorner_961 = Instance.new("UICorner", TextButton_960)
+UICorner_961.CornerRadius = UDim.new(0, 4)
+local conn_962 = TextButton_960.MouseButton1Click:Connect(function()
+    TextButton_960.BackgroundColor3 = Color3.fromRGB(0, 120, 255)
+    local ok_151, err_152 = pcall(function()
+        HumanoidRootPart_277.CFrame = CFrame.new(817.243, 3.2625, -87.3169)
+        bixobrabo_942:FireServer("/trabalhar fazenda")
+        for _, desc in pairs(workspace:GetDescendants()) do
+        end
+    end)
+    task.wait(0.6)
+    local ScreenGui_963 = Instance.new("ScreenGui", CoreGui_5)
+    ScreenGui_963.Name = "NotifyGui"
+    local Frame_964 = Instance.new("Frame", ScreenGui_963)
+    Frame_964.Size = UDim2.new(0, 200, 0, 80)
+    Frame_964.Position = UDim2.new(0.5, -100, 0.1, 0)
+    Frame_964.BackgroundColor3 = Color3.fromRGB(0, 50, 100)
+    Frame_964.BorderSizePixel = 0
+    local UICorner_965 = Instance.new("UICorner", Frame_964)
+    UICorner_965.CornerRadius = UDim.new(0, 6)
+    local TextLabel_966 = Instance.new("TextLabel", Frame_964)
+    TextLabel_966.Size = UDim2.new(1, 0, 0, 20)
+    TextLabel_966.BackgroundTransparency = 1
+    TextLabel_966.Text = "Auto Farm Fazenda"
+    TextLabel_966.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_966.Font = Enum.Font.GothamBold
+    TextLabel_966.TextSize = 14
+    local TextLabel_967 = Instance.new("TextLabel", Frame_964)
+    TextLabel_967.Size = UDim2.new(1, 0, 0, 60)
+    TextLabel_967.Position = UDim2.new(0, 0, 0, 20)
+    TextLabel_967.BackgroundTransparency = 1
+    TextLabel_967.Text = "Ativado!"
+    TextLabel_967.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_967.Font = Enum.Font.Gotham
+    TextLabel_967.TextSize = 12
+    TextLabel_967.TextWrapped = true
+end)
+local TextButton_968 = Instance.new("TextButton", ScrollingFrame_54)
+TextButton_968.Size = UDim2.new(1, -10, 0, 30)
+TextButton_968.Position = UDim2.new(0, 5, 0, 160)
+TextButton_968.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+TextButton_968.Text = "Salvar Farm Posicao da Fac"
+TextButton_968.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextButton_968.Font = Enum.Font.Gotham
+TextButton_968.TextSize = 14
+local UICorner_969 = Instance.new("UICorner", TextButton_968)
+UICorner_969.CornerRadius = UDim.new(0, 4)
+local conn_970 = TextButton_968.MouseButton1Click:Connect(function()
+    local ScreenGui_971 = Instance.new("ScreenGui", CoreGui_5)
+    ScreenGui_971.Name = "NotifyGui"
+    local Frame_972 = Instance.new("Frame", ScreenGui_971)
+    Frame_972.Size = UDim2.new(0, 200, 0, 80)
+    Frame_972.Position = UDim2.new(0.5, -100, 0.1, 0)
+    Frame_972.BackgroundColor3 = Color3.fromRGB(0, 50, 100)
+    Frame_972.BorderSizePixel = 0
+    local UICorner_973 = Instance.new("UICorner", Frame_972)
+    UICorner_973.CornerRadius = UDim.new(0, 6)
+    local TextLabel_974 = Instance.new("TextLabel", Frame_972)
+    TextLabel_974.Size = UDim2.new(1, 0, 0, 20)
+    TextLabel_974.BackgroundTransparency = 1
+    TextLabel_974.Text = "Posicao Salva"
+    TextLabel_974.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_974.Font = Enum.Font.GothamBold
+    TextLabel_974.TextSize = 14
+    local TextLabel_975 = Instance.new("TextLabel", Frame_972)
+    TextLabel_975.Size = UDim2.new(1, 0, 0, 60)
+    TextLabel_975.Position = UDim2.new(0, 0, 0, 20)
+    TextLabel_975.BackgroundTransparency = 1
+    TextLabel_975.Text = "Posicao salva com sucesso!"
+    TextLabel_975.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_975.Font = Enum.Font.Gotham
+    TextLabel_975.TextSize = 12
+    TextLabel_975.TextWrapped = true
+end)
+local TextButton_976 = Instance.new("TextButton", ScrollingFrame_54)
+TextButton_976.Size = UDim2.new(0.85, -10, 0, 30)
+TextButton_976.Position = UDim2.new(0, 5, 0, 200)
+TextButton_976.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+TextButton_976.Text = "Auto Farm Pecas"
+TextButton_976.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextButton_976.Font = Enum.Font.Gotham
+TextButton_976.TextSize = 14
+local UICorner_977 = Instance.new("UICorner", TextButton_976)
+UICorner_977.CornerRadius = UDim.new(0, 4)
+local TextButton_978 = Instance.new("TextButton", ScrollingFrame_54)
+TextButton_978.Size = UDim2.new(0.15, -5, 0, 30)
+TextButton_978.Position = UDim2.new(0.85, 0, 0, 200)
+TextButton_978.BackgroundColor3 = Color3.fromRGB(0, 100, 200)
+TextButton_978.Text = ""
+local UICorner_979 = Instance.new("UICorner", TextButton_978)
+UICorner_979.CornerRadius = UDim.new(0, 4)
+local conn_980 = TextButton_978.MouseButton1Click:Connect(function()
+    TextButton_978.BackgroundColor3 = Color3.fromRGB(0, 120, 255)
+    local ok_153, err_154 = pcall(function()
+        HumanoidRootPart_277.CFrame = CFrame.new(817.243, 3.2625, -87.3169)
+        local trabalhos_981 = RemoteNovos_941:WaitForChild("trabalhos")
+        trabalhos_981:FireServer("missaoPECAS")
+    end)
+    task.wait(0.2)
+    local ScreenGui_982 = Instance.new("ScreenGui", CoreGui_5)
+    ScreenGui_982.Name = "NotifyGui"
+    local Frame_983 = Instance.new("Frame", ScreenGui_982)
+    Frame_983.Size = UDim2.new(0, 200, 0, 80)
+    Frame_983.Position = UDim2.new(0.5, -100, 0.1, 0)
+    Frame_983.BackgroundColor3 = Color3.fromRGB(0, 50, 100)
+    Frame_983.BorderSizePixel = 0
+    local UICorner_984 = Instance.new("UICorner", Frame_983)
+    UICorner_984.CornerRadius = UDim.new(0, 6)
+    local TextLabel_985 = Instance.new("TextLabel", Frame_983)
+    TextLabel_985.Size = UDim2.new(1, 0, 0, 20)
+    TextLabel_985.BackgroundTransparency = 1
+    TextLabel_985.Text = "Auto Farm Pecas"
+    TextLabel_985.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_985.Font = Enum.Font.GothamBold
+    TextLabel_985.TextSize = 14
+    local TextLabel_986 = Instance.new("TextLabel", Frame_983)
+    TextLabel_986.Size = UDim2.new(1, 0, 0, 60)
+    TextLabel_986.Position = UDim2.new(0, 0, 0, 20)
+    TextLabel_986.BackgroundTransparency = 1
+    TextLabel_986.Text = "Ativado!"
+    TextLabel_986.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_986.Font = Enum.Font.Gotham
+    TextLabel_986.TextSize = 12
+    TextLabel_986.TextWrapped = true
+end)
+local TextButton_987 = Instance.new("TextButton", ScrollingFrame_54)
+TextButton_987.Size = UDim2.new(0.85, -10, 0, 30)
+TextButton_987.Position = UDim2.new(0, 5, 0, 240)
+TextButton_987.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+TextButton_987.Text = "Auto Click"
+TextButton_987.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextButton_987.Font = Enum.Font.Gotham
+TextButton_987.TextSize = 14
+local UICorner_988 = Instance.new("UICorner", TextButton_987)
+UICorner_988.CornerRadius = UDim.new(0, 4)
+local TextButton_989 = Instance.new("TextButton", ScrollingFrame_54)
+TextButton_989.Size = UDim2.new(0.15, -5, 0, 30)
+TextButton_989.Position = UDim2.new(0.85, 0, 0, 240)
+TextButton_989.BackgroundColor3 = Color3.fromRGB(0, 100, 200)
+TextButton_989.Text = ""
+local UICorner_990 = Instance.new("UICorner", TextButton_989)
+UICorner_990.CornerRadius = UDim.new(0, 4)
+local conn_991 = TextButton_989.MouseButton1Click:Connect(function()
+    TextButton_989.BackgroundColor3 = Color3.fromRGB(0, 120, 255)
+    local ok_155, err_156 = pcall(function()
+        for _, desc in pairs(workspace:GetDescendants()) do
+        end
+    end)
+    task.wait(0.1)
+    local ScreenGui_992 = Instance.new("ScreenGui", CoreGui_5)
+    ScreenGui_992.Name = "NotifyGui"
+    local Frame_993 = Instance.new("Frame", ScreenGui_992)
+    Frame_993.Size = UDim2.new(0, 200, 0, 80)
+    Frame_993.Position = UDim2.new(0.5, -100, 0.1, 0)
+    Frame_993.BackgroundColor3 = Color3.fromRGB(0, 50, 100)
+    Frame_993.BorderSizePixel = 0
+    local UICorner_994 = Instance.new("UICorner", Frame_993)
+    UICorner_994.CornerRadius = UDim.new(0, 6)
+    local TextLabel_995 = Instance.new("TextLabel", Frame_993)
+    TextLabel_995.Size = UDim2.new(1, 0, 0, 20)
+    TextLabel_995.BackgroundTransparency = 1
+    TextLabel_995.Text = "Auto Click"
+    TextLabel_995.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_995.Font = Enum.Font.GothamBold
+    TextLabel_995.TextSize = 14
+    local TextLabel_996 = Instance.new("TextLabel", Frame_993)
+    TextLabel_996.Size = UDim2.new(1, 0, 0, 60)
+    TextLabel_996.Position = UDim2.new(0, 0, 0, 20)
+    TextLabel_996.BackgroundTransparency = 1
+    TextLabel_996.Text = "Ativado!"
+    TextLabel_996.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_996.Font = Enum.Font.Gotham
+    TextLabel_996.TextSize = 12
+    TextLabel_996.TextWrapped = true
+end)
+local TextButton_997 = Instance.new("TextButton", ScrollingFrame_54)
+TextButton_997.Size = UDim2.new(0.85, -10, 0, 30)
+TextButton_997.Position = UDim2.new(0, 5, 0, 280)
+TextButton_997.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+TextButton_997.Text = "Farm Gas"
+TextButton_997.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextButton_997.Font = Enum.Font.Gotham
+TextButton_997.TextSize = 14
+local UICorner_998 = Instance.new("UICorner", TextButton_997)
+UICorner_998.CornerRadius = UDim.new(0, 4)
+local TextButton_999 = Instance.new("TextButton", ScrollingFrame_54)
+TextButton_999.Size = UDim2.new(0.15, -5, 0, 30)
+TextButton_999.Position = UDim2.new(0.85, 0, 0, 280)
+TextButton_999.BackgroundColor3 = Color3.fromRGB(0, 100, 200)
+TextButton_999.Text = ""
+local UICorner_1000 = Instance.new("UICorner", TextButton_999)
+UICorner_1000.CornerRadius = UDim.new(0, 4)
+local conn_1001 = TextButton_999.MouseButton1Click:Connect(function()
+    TextButton_999.BackgroundColor3 = Color3.fromRGB(0, 120, 255)
+    task.spawn(function()
+        local conn_1002 = RunService_2.Heartbeat:Connect(function(dt)
+            local ok_157, err_158 = pcall(function()
+                HumanoidRootPart_277.AssemblyLinearVelocity = Vector3.new(0, 0, 0)
+                HumanoidRootPart_277.AssemblyAngularVelocity = Vector3.new(0, 0, 0)
+            end)
+        end)
+        HumanoidRootPart_277.CFrame = CFrame.new(0, 0, 0)
+        local ok_159, err_160 = pcall(function()
+            HumanoidRootPart_277.AssemblyLinearVelocity = Vector3.new(0, 0, 0)
+            HumanoidRootPart_277.AssemblyAngularVelocity = Vector3.new(0, 0, 0)
+        end)
+        task.wait(0.01)
+    end)
+    local ScreenGui_1003 = Instance.new("ScreenGui", CoreGui_5)
+    ScreenGui_1003.Name = "NotifyGui"
+    local Frame_1004 = Instance.new("Frame", ScreenGui_1003)
+    Frame_1004.Size = UDim2.new(0, 200, 0, 80)
+    Frame_1004.Position = UDim2.new(0.5, -100, 0.1, 0)
+    Frame_1004.BackgroundColor3 = Color3.fromRGB(0, 50, 100)
+    Frame_1004.BorderSizePixel = 0
+    local UICorner_1005 = Instance.new("UICorner", Frame_1004)
+    UICorner_1005.CornerRadius = UDim.new(0, 6)
+    local TextLabel_1006 = Instance.new("TextLabel", Frame_1004)
+    TextLabel_1006.Size = UDim2.new(1, 0, 0, 20)
+    TextLabel_1006.BackgroundTransparency = 1
+    TextLabel_1006.Text = "Farm Gas Avancado"
+    TextLabel_1006.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_1006.Font = Enum.Font.GothamBold
+    TextLabel_1006.TextSize = 14
+    local TextLabel_1007 = Instance.new("TextLabel", Frame_1004)
+    TextLabel_1007.Size = UDim2.new(1, 0, 0, 60)
+    TextLabel_1007.Position = UDim2.new(0, 0, 0, 20)
+    TextLabel_1007.BackgroundTransparency = 1
+    TextLabel_1007.Text = "Ativado! Detectando ponto ativo..."
+    TextLabel_1007.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_1007.Font = Enum.Font.Gotham
+    TextLabel_1007.TextSize = 12
+    TextLabel_1007.TextWrapped = true
+end)
+local TextButton_1008 = Instance.new("TextButton", ScrollingFrame_54)
+TextButton_1008.Size = UDim2.new(0.85, -10, 0, 30)
+TextButton_1008.Position = UDim2.new(0, 5, 0, 320)
+TextButton_1008.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+TextButton_1008.Text = "Auto Farm Planta"
+TextButton_1008.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextButton_1008.Font = Enum.Font.Gotham
+TextButton_1008.TextSize = 14
+local UICorner_1009 = Instance.new("UICorner", TextButton_1008)
+UICorner_1009.CornerRadius = UDim.new(0, 4)
+local TextButton_1010 = Instance.new("TextButton", ScrollingFrame_54)
+TextButton_1010.Size = UDim2.new(0.15, -5, 0, 30)
+TextButton_1010.Position = UDim2.new(0.85, 0, 0, 320)
+TextButton_1010.BackgroundColor3 = Color3.fromRGB(0, 100, 200)
+TextButton_1010.Text = ""
+local UICorner_1011 = Instance.new("UICorner", TextButton_1010)
+UICorner_1011.CornerRadius = UDim.new(0, 4)
+local conn_1012 = TextButton_1010.MouseButton1Click:Connect(function()
+    TextButton_1010.BackgroundColor3 = Color3.fromRGB(0, 120, 255)
+    task.wait(0.5)
+    local ScreenGui_1013 = Instance.new("ScreenGui", CoreGui_5)
+    ScreenGui_1013.Name = "NotifyGui"
+    local Frame_1014 = Instance.new("Frame", ScreenGui_1013)
+    Frame_1014.Size = UDim2.new(0, 200, 0, 80)
+    Frame_1014.Position = UDim2.new(0.5, -100, 0.1, 0)
+    Frame_1014.BackgroundColor3 = Color3.fromRGB(0, 50, 100)
+    Frame_1014.BorderSizePixel = 0
+    local UICorner_1015 = Instance.new("UICorner", Frame_1014)
+    UICorner_1015.CornerRadius = UDim.new(0, 6)
+    local TextLabel_1016 = Instance.new("TextLabel", Frame_1014)
+    TextLabel_1016.Size = UDim2.new(1, 0, 0, 20)
+    TextLabel_1016.BackgroundTransparency = 1
+    TextLabel_1016.Text = "Auto Farm Planta"
+    TextLabel_1016.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_1016.Font = Enum.Font.GothamBold
+    TextLabel_1016.TextSize = 14
+    local TextLabel_1017 = Instance.new("TextLabel", Frame_1014)
+    TextLabel_1017.Size = UDim2.new(1, 0, 0, 60)
+    TextLabel_1017.Position = UDim2.new(0, 0, 0, 20)
+    TextLabel_1017.BackgroundTransparency = 1
+    TextLabel_1017.Text = "Ativado!"
+    TextLabel_1017.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_1017.Font = Enum.Font.Gotham
+    TextLabel_1017.TextSize = 12
+    TextLabel_1017.TextWrapped = true
+end)
+ScrollingFrame_54.CanvasSize = UDim2.new(0, 0, 0, 360)
+local TextButton_1018 = Instance.new("TextButton", ScrollingFrame_59)
+TextButton_1018.Size = UDim2.new(0.85, -10, 0, 30)
+TextButton_1018.Position = UDim2.new(0, 5, 0, 0)
+TextButton_1018.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+TextButton_1018.Text = "No Clip"
+TextButton_1018.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextButton_1018.Font = Enum.Font.Gotham
+TextButton_1018.TextSize = 14
+local UICorner_1019 = Instance.new("UICorner", TextButton_1018)
+UICorner_1019.CornerRadius = UDim.new(0, 4)
+local TextButton_1020 = Instance.new("TextButton", ScrollingFrame_59)
+TextButton_1020.Size = UDim2.new(0.15, -5, 0, 30)
+TextButton_1020.Position = UDim2.new(0.85, 0, 0, 0)
+TextButton_1020.BackgroundColor3 = Color3.fromRGB(0, 100, 200)
+TextButton_1020.Text = ""
+local UICorner_1021 = Instance.new("UICorner", TextButton_1020)
+UICorner_1021.CornerRadius = UDim.new(0, 4)
+local conn_1022 = TextButton_1020.MouseButton1Click:Connect(function()
+    TextButton_1020.BackgroundColor3 = Color3.fromRGB(0, 120, 255)
+    local ScreenGui_1023 = Instance.new("ScreenGui", CoreGui_5)
+    ScreenGui_1023.Name = "NotifyGui"
+    local Frame_1024 = Instance.new("Frame", ScreenGui_1023)
+    Frame_1024.Size = UDim2.new(0, 200, 0, 80)
+    Frame_1024.Position = UDim2.new(0.5, -100, 0.1, 0)
+    Frame_1024.BackgroundColor3 = Color3.fromRGB(0, 50, 100)
+    Frame_1024.BorderSizePixel = 0
+    local UICorner_1025 = Instance.new("UICorner", Frame_1024)
+    UICorner_1025.CornerRadius = UDim.new(0, 6)
+    local TextLabel_1026 = Instance.new("TextLabel", Frame_1024)
+    TextLabel_1026.Size = UDim2.new(1, 0, 0, 20)
+    TextLabel_1026.BackgroundTransparency = 1
+    TextLabel_1026.Text = "No Clip"
+    TextLabel_1026.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_1026.Font = Enum.Font.GothamBold
+    TextLabel_1026.TextSize = 14
+    local TextLabel_1027 = Instance.new("TextLabel", Frame_1024)
+    TextLabel_1027.Size = UDim2.new(1, 0, 0, 60)
+    TextLabel_1027.Position = UDim2.new(0, 0, 0, 20)
+    TextLabel_1027.BackgroundTransparency = 1
+    TextLabel_1027.Text = "Ativado!"
+    TextLabel_1027.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_1027.Font = Enum.Font.Gotham
+    TextLabel_1027.TextSize = 12
+    TextLabel_1027.TextWrapped = true
+end)
+local TextButton_1028 = Instance.new("TextButton", ScrollingFrame_59)
+TextButton_1028.Size = UDim2.new(1, -10, 0, 30)
+TextButton_1028.Position = UDim2.new(0, 5, 0, 40)
+TextButton_1028.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+TextButton_1028.Text = "Lavar Dinheiro Sujo"
+TextButton_1028.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextButton_1028.Font = Enum.Font.Gotham
+TextButton_1028.TextSize = 14
+local UICorner_1029 = Instance.new("UICorner", TextButton_1028)
+UICorner_1029.CornerRadius = UDim.new(0, 4)
+local conn_1030 = TextButton_1028.MouseButton1Click:Connect(function()
+    local ScreenGui_1031 = Instance.new("ScreenGui", CoreGui_5)
+    ScreenGui_1031.Name = "NotifyGui"
+    local Frame_1032 = Instance.new("Frame", ScreenGui_1031)
+    Frame_1032.Size = UDim2.new(0, 200, 0, 80)
+    Frame_1032.Position = UDim2.new(0.5, -100, 0.1, 0)
+    Frame_1032.BackgroundColor3 = Color3.fromRGB(0, 50, 100)
+    Frame_1032.BorderSizePixel = 0
+    local UICorner_1033 = Instance.new("UICorner", Frame_1032)
+    UICorner_1033.CornerRadius = UDim.new(0, 6)
+    local TextLabel_1034 = Instance.new("TextLabel", Frame_1032)
+    TextLabel_1034.Size = UDim2.new(1, 0, 0, 20)
+    TextLabel_1034.BackgroundTransparency = 1
+    TextLabel_1034.Text = "Lavar Dinheiro"
+    TextLabel_1034.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_1034.Font = Enum.Font.GothamBold
+    TextLabel_1034.TextSize = 14
+    local TextLabel_1035 = Instance.new("TextLabel", Frame_1032)
+    TextLabel_1035.Size = UDim2.new(1, 0, 0, 60)
+    TextLabel_1035.Position = UDim2.new(0, 0, 0, 20)
+    TextLabel_1035.BackgroundTransparency = 1
+    TextLabel_1035.Text = "Remote 'pergunta' nao encontrado!"
+    TextLabel_1035.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_1035.Font = Enum.Font.Gotham
+    TextLabel_1035.TextSize = 12
+    TextLabel_1035.TextWrapped = true
+end)
+ScrollingFrame_59.CanvasSize = UDim2.new(0, 0, 0, 80)
+local TextButton_1036 = Instance.new("TextButton", ScrollingFrame_64)
+TextButton_1036.Size = UDim2.new(1, -10, 0, 30)
+TextButton_1036.Position = UDim2.new(0, 5, 0, 0)
+TextButton_1036.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+TextButton_1036.Text = "Selecionar Emprego"
+TextButton_1036.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextButton_1036.Font = Enum.Font.Gotham
+TextButton_1036.TextSize = 14
+local UICorner_1037 = Instance.new("UICorner", TextButton_1036)
+UICorner_1037.CornerRadius = UDim.new(0, 4)
+local conn_1038 = TextButton_1036.MouseButton1Click:Connect(function()
+    local ScreenGui_1039 = Instance.new("ScreenGui", CoreGui_5)
+    ScreenGui_1039.Name = "NotifyGui"
+    local Frame_1040 = Instance.new("Frame", ScreenGui_1039)
+    Frame_1040.Size = UDim2.new(0, 200, 0, 80)
+    Frame_1040.Position = UDim2.new(0.5, -100, 0.1, 0)
+    Frame_1040.BackgroundColor3 = Color3.fromRGB(0, 50, 100)
+    Frame_1040.BorderSizePixel = 0
+    local UICorner_1041 = Instance.new("UICorner", Frame_1040)
+    UICorner_1041.CornerRadius = UDim.new(0, 6)
+    local TextLabel_1042 = Instance.new("TextLabel", Frame_1040)
+    TextLabel_1042.Size = UDim2.new(1, 0, 0, 20)
+    TextLabel_1042.BackgroundTransparency = 1
+    TextLabel_1042.Text = "Empregos"
+    TextLabel_1042.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_1042.Font = Enum.Font.GothamBold
+    TextLabel_1042.TextSize = 14
+    local TextLabel_1043 = Instance.new("TextLabel", Frame_1040)
+    TextLabel_1043.Size = UDim2.new(1, 0, 0, 60)
+    TextLabel_1043.Position = UDim2.new(0, 0, 0, 20)
+    TextLabel_1043.BackgroundTransparency = 1
+    TextLabel_1043.Text = "Funcao nao implementada!"
+    TextLabel_1043.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_1043.Font = Enum.Font.Gotham
+    TextLabel_1043.TextSize = 12
+    TextLabel_1043.TextWrapped = true
+end)
+ScrollingFrame_64.CanvasSize = UDim2.new(0, 0, 0, 40)
+Frame_38.Visible = true
+task.delay(0, function() end)
+task.delay(0, function()
+    HumanoidRootPart_277.CFrame = CFrame.new(0, 0, 0)
+    local ok_161, err_162 = pcall(function()
+        HumanoidRootPart_277.AssemblyLinearVelocity = Vector3.new(0, 0, 0)
+        HumanoidRootPart_277.AssemblyAngularVelocity = Vector3.new(0, 0, 0)
+    end)
+    task.wait(0.01)
+end)
+task.delay(0, function()
+    HumanoidRootPart_277.CFrame = CFrame.new(0, 0, 0)
+    local ok_163, err_164 = pcall(function()
+        HumanoidRootPart_277.AssemblyLinearVelocity = Vector3.new(0, 0, 0)
+        HumanoidRootPart_277.AssemblyAngularVelocity = Vector3.new(0, 0, 0)
+    end)
+    task.wait(0.01)
+end)
+task.delay(0, function()
+    HumanoidRootPart_277.CFrame = CFrame.new(0, 0, 0)
+    local ok_165, err_166 = pcall(function()
+        HumanoidRootPart_277.AssemblyLinearVelocity = Vector3.new(0, 0, 0)
+        HumanoidRootPart_277.AssemblyAngularVelocity = Vector3.new(0, 0, 0)
+    end)
+    task.wait(0.01)
+end)
+task.delay(0, function()
+    HumanoidRootPart_277.CFrame = CFrame.new(0, 0, 0)
+    local ok_167, err_168 = pcall(function()
+        HumanoidRootPart_277.AssemblyLinearVelocity = Vector3.new(0, 0, 0)
+        HumanoidRootPart_277.AssemblyAngularVelocity = Vector3.new(0, 0, 0)
+    end)
+    task.wait(0.01)
+end)
